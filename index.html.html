@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Omdur Media | Toronto's Creative Media Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ─── ROOT ─────────────────────────────── */
+:root{
+  --red:#D52B1E; --red2:#A81E14; --rdim:rgba(213,43,30,.10);
+  --dark:#0E0D0A; --bg:#F8F6F2; --bg2:#EFECE5; --card:#FFFFFF;
+  --text:#0E0D0A; --muted:#7A7367; --border:rgba(14,13,10,.09);
+  --gold:#C49A2C; --navy:#1A0A3D;
+  --serif:'Cormorant Garamond',serif;
+  --sans:'DM Sans',sans-serif;
+  --arabic:'Noto Naskh Arabic',serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.ar{font-family:var(--arabic);direction:rtl}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+img{max-width:100%;display:block}
+
+/* ─── LANG BAR ─────────────────────────── */
+#lang-bar{
+  background:var(--dark);padding:.35rem 3.5rem;
+  display:flex;align-items:center;justify-content:flex-end;gap:.5rem;
+}
+.lbtn{
+  background:transparent;border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.45);padding:.22rem .75rem;
+  border-radius:20px;font-size:.68rem;font-weight:600;
+  transition:all .3s;letter-spacing:1px;
+}
+.lbtn.on,.lbtn:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* ─── NAV ──────────────────────────────── */
+#nav{
+  position:sticky;top:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.8rem 3.5rem;
+  background:rgba(248,246,242,.97);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+#nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.07)}
+.nav-logo{display:flex;align-items:center;gap:.6rem;cursor:pointer}
+.nav-logo-img{height:42px;object-fit:contain}
+.nav-logo-svg{display:none;align-items:center;gap:.5rem}
+.nav-links{display:flex;list-style:none;gap:0}
+.nav-links li{position:relative}
+.nav-links a{
+  display:block;padding:.5rem .85rem;
+  color:var(--muted);font-size:.78rem;font-weight:500;
+  transition:color .25s;cursor:pointer;
+}
+.nav-links a:hover,.nav-links a.act{color:var(--red)}
+.nav-links li:hover .dd{opacity:1;pointer-events:all;transform:translateY(0)}
+.dd{
+  position:absolute;top:calc(100%+6px);left:0;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  min-width:155px;opacity:0;pointer-events:none;
+  transform:translateY(8px);transition:all .25s;
+  box-shadow:0 16px 50px rgba(0,0,0,.1);overflow:hidden;z-index:10;
+}
+.dd a{padding:.65rem 1.15rem;font-size:.77rem;border-bottom:1px solid var(--border);display:block}
+.dd a:last-child{border-bottom:none}
+.dd a:hover{background:var(--bg2);color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.ca-chip{
+  display:flex;align-items:center;gap:4px;
+  border:1.5px solid rgba(213,43,30,.25);
+  padding:3px 9px;border-radius:20px;
+  font-size:.65rem;font-weight:700;color:var(--red);
+}
+.btn-book{
+  background:var(--red);color:#fff;
+  padding:.5rem 1.25rem;border-radius:7px;
+  font-size:.78rem;font-weight:700;
+  transition:background .25s,transform .2s;
+}
+.btn-book:hover{background:var(--red2);transform:translateY(-1px)}
+
+/* ─── PAGES ─────────────────────────────── */
+.pg{display:none;min-height:90vh;animation:pgIn .4s ease}
+.pg.on{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ─── HERO ──────────────────────────────── */
+.hero{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:91vh;overflow:hidden;
+}
+.hero-l{
+  padding:4.5rem 3.5rem;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--rdim);border:1px solid rgba(213,43,30,.2);
+  color:var(--red);padding:.35rem .9rem;border-radius:20px;
+  font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:1.6rem;width:fit-content;
+}
+.htdot{width:5px;height:5px;border-radius:50%;background:var(--red);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-h{
+  font-family:var(--serif);
+  font-size:clamp(3rem,5.2vw,5.5rem);
+  line-height:1.04;font-weight:700;
+  color:var(--dark);margin-bottom:1.2rem;
+}
+.hero-h em{font-style:italic;color:var(--red)}
+.hero-sub{
+  font-size:.93rem;color:var(--muted);
+  line-height:1.8;max-width:420px;margin-bottom:2.4rem;
+}
+.hero-btns{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.btn-primary{
+  background:var(--red);color:#fff;
+  padding:.82rem 1.9rem;border-radius:8px;
+  font-size:.85rem;font-weight:700;
+  transition:background .25s,transform .2s;
+  display:inline-block;
+}
+.btn-primary:hover{background:var(--red2);transform:translateY(-2px)}
+.btn-ghost{
+  color:var(--text);font-size:.85rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:.35rem;
+  opacity:.5;transition:opacity .25s;
+}
+.btn-ghost:hover{opacity:1}
+.hero-r{position:relative;overflow:hidden}
+.hero-r img{width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+.hero-r-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(248,246,242,.5) 0%,transparent 35%),
+             linear-gradient(to top,rgba(14,13,10,.45) 0%,transparent 45%);
+}
+.hero-stats{
+  position:absolute;bottom:2rem;left:0;right:0;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;margin:0 1.8rem;
+  background:rgba(255,255,255,.08);border-radius:12px;overflow:hidden;
+}
+.hst{
+  background:rgba(255,255,255,.88);backdrop-filter:blur(12px);
+  padding:.9rem;text-align:center;
+}
+.hst .n{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--red);line-height:1}
+.hst .l{font-size:.58rem;color:var(--muted);letter-spacing:1.5px;font-weight:600;margin-top:.2rem}
+
+/* ─── MARQUEE ───────────────────────────── */
+.marquee{background:var(--red);padding:.65rem 0;overflow:hidden}
+.mq-inner{
+  display:flex;gap:2.5rem;white-space:nowrap;
+  animation:mq 24s linear infinite;
+}
+.mq-item{
+  font-size:.65rem;font-weight:700;letter-spacing:2.5px;
+  color:rgba(255,255,255,.82);
+  display:flex;align-items:center;gap:2.5rem;
+}
+.mq-item span{color:rgba(255,255,255,.3)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── NEWS AD BANNER ────────────────────── */
+.news-ad{
+  background:linear-gradient(135deg,var(--navy) 0%,#2D1166 55%,var(--navy) 100%);
+  padding:1.3rem 3.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  position:relative;overflow:hidden;
+}
+.news-ad::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4z' fill='%23fff' fill-opacity='.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.nad-icon{
+  width:50px;height:50px;flex-shrink:0;
+  border-radius:11px;
+  background:linear-gradient(135deg,var(--red),#FF6B3D);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;box-shadow:0 6px 18px rgba(213,43,30,.35);
+}
+.nad-left{display:flex;align-items:center;gap:1rem;flex:1;min-width:0;position:relative;z-index:1}
+.nad-title{font-family:var(--arabic);font-size:1.2rem;font-weight:700;color:#fff;direction:rtl;margin-bottom:.2rem}
+.nad-sub{font-family:var(--arabic);font-size:.83rem;color:#e8c87a;direction:rtl;line-height:1.4}
+.nad-en{font-size:.68rem;color:rgba(255,255,255,.35);margin-top:.15rem;letter-spacing:.3px}
+.nad-tags{display:flex;gap:.5rem;flex-wrap:wrap;flex-shrink:0;position:relative;z-index:1}
+.nad-tag{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);
+  color:rgba(255,255,255,.7);padding:.3rem .75rem;border-radius:20px;
+  font-size:.68rem;font-family:var(--arabic);white-space:nowrap;
+}
+.nad-right{display:flex;align-items:center;gap:.7rem;flex-shrink:0;position:relative;z-index:1}
+.nad-cta{
+  background:linear-gradient(135deg,var(--red),#FF6B3D);
+  color:#fff;padding:.55rem 1.3rem;border-radius:22px;
+  font-size:.77rem;font-weight:700;font-family:var(--arabic);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 4px 14px rgba(213,43,30,.35);
+  transition:transform .2s,box-shadow .2s;
+}
+.nad-cta:hover{transform:scale(1.04);box-shadow:0 6px 20px rgba(213,43,30,.45)}
+.nad-close{
+  color:rgba(255,255,255,.3);font-size:1rem;
+  padding:.3rem .5rem;transition:color .25s;
+  background:none;border:none;
+}
+.nad-close:hover{color:#fff}
+
+/* ─── SECTION COMMONS ───────────────────── */
+.sec{padding:5.5rem 3.5rem}
+.sec-alt{background:var(--bg2)}
+.chip{
+  display:inline-block;background:var(--rdim);color:var(--red);
+  padding:.28rem .85rem;border-radius:20px;
+  font-size:.63rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:.7rem;
+}
+.sec-h{
+  font-family:var(--serif);
+  font-size:clamp(2rem,3.8vw,3.4rem);
+  color:var(--dark);margin-bottom:.7rem;line-height:1.08;font-weight:700;
+}
+.sec-sub{color:var(--muted);max-width:520px;line-height:1.78;font-size:.91rem}
+
+/* ─── SERVICES SLIDER ───────────────────── */
+.slider-head{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem;
+}
+.sl-nav{display:flex;gap:.5rem}
+.sl-btn{
+  width:40px;height:40px;border:1.5px solid var(--border);
+  border-radius:50%;background:var(--card);
+  font-size:1rem;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;
+}
+.sl-btn:hover{border-color:var(--red);background:var(--red);color:#fff}
+.sl-wrap{overflow:hidden;border-radius:14px}
+.sl-track{
+  display:flex;gap:1.4rem;
+  transition:transform .6s cubic-bezier(.25,.46,.45,.94);
+}
+/* each card */
+.sv-card{
+  flex:0 0 calc(33.333% - .95rem);
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+  cursor:pointer;transition:transform .35s,box-shadow .35s;
+  position:relative;
+}
+.sv-card:hover{transform:translateY(-5px);box-shadow:0 20px 55px rgba(213,43,30,.1)}
+.sv-num{
+  position:absolute;top:.9rem;right:.9rem;z-index:2;
+  background:var(--red);color:#fff;
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.64rem;font-weight:800;
+}
+.sv-img-box{position:relative;overflow:hidden;height:210px}
+.sv-img-box img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sv-card:hover .sv-img-box img{transform:scale(1.06)}
+.sv-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(14,13,10,.75) 0%,transparent 55%);
+  display:flex;align-items:flex-end;padding:.9rem 1rem;
+  opacity:0;transition:opacity .35s;
+}
+.sv-card:hover .sv-ov{opacity:1}
+.sv-ov span{
+  color:#fff;font-size:.77rem;font-weight:700;
+  background:var(--red);padding:.35rem .85rem;border-radius:6px;
+  transform:translateY(5px);transition:transform .35s;
+}
+.sv-card:hover .sv-ov span{transform:translateY(0)}
+.sv-body{padding:1.5rem}
+.sv-body h3{font-family:var(--serif);font-size:1.4rem;font-weight:700;margin-bottom:.5rem}
+.sv-body p{font-size:.8rem;color:var(--muted);line-height:1.65}
+.sv-body .sv-link{
+  display:inline-block;margin-top:.9rem;
+  color:var(--red);font-size:.75rem;font-weight:700;
+}
+/* dots */
+.sl-dots{display:flex;justify-content:center;gap:.45rem;margin-top:1.4rem}
+.sd{width:8px;height:8px;border-radius:50%;background:var(--border);border:none;transition:all .3s}
+.sd.on{width:22px;border-radius:4px;background:var(--red)}
+
+/* ─── PROJECTS ───────────────────────────── */
+.proj-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:1.1rem;margin-top:2.8rem;
+}
+.pc{border-radius:13px;overflow:hidden;cursor:pointer;transition:transform .3s;position:relative;border:1px solid var(--border);background:var(--card)}
+.pc:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.07)}
+.pc.wide{grid-column:span 2}
+.pc-img{width:100%;height:230px;object-fit:cover;transition:transform .4s}
+.pc.wide .pc-img{height:320px}
+.pc:hover .pc-img{transform:scale(1.04)}
+.pc-info{padding:1.3rem}
+.pc-cat{font-size:.6rem;letter-spacing:2px;color:var(--red);font-weight:700;text-transform:uppercase;margin-bottom:.35rem}
+.pc-info h3{font-family:var(--serif);font-size:1.2rem;font-weight:700;margin-bottom:.35rem}
+.pc-info p{font-size:.77rem;color:var(--muted);line-height:1.55}
+
+/* ─── ABOUT ──────────────────────────────── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img{width:100%;height:460px;object-fit:cover;border-radius:14px}
+.about-badge{
+  position:absolute;bottom:-1.2rem;right:-1.2rem;
+  background:var(--red);color:#fff;border-radius:12px;
+  padding:1.4rem;text-align:center;min-width:140px;
+}
+.ab-n{font-family:var(--serif);font-size:2rem;font-weight:700;display:block}
+.ab-l{font-size:.65rem;letter-spacing:1.5px;opacity:.85}
+.about-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.4rem 0 1.8rem}
+.pill{background:var(--bg2);border:1px solid var(--border);padding:.3rem .85rem;border-radius:20px;font-size:.71rem;color:var(--muted)}
+
+/* ─── NEWS PROMO ─────────────────────────── */
+.news-promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.news-card{
+  background:linear-gradient(135deg,var(--navy),#2D1166);
+  border-radius:18px;padding:2.3rem;color:#fff;
+  position:relative;overflow:hidden;
+}
+.news-card::before{
+  content:'';position:absolute;top:0;right:0;
+  width:130px;height:130px;
+  background:rgba(213,43,30,.18);border-radius:0 0 0 100%;
+}
+.nc-logo{font-family:var(--arabic);font-size:1.9rem;font-weight:700;direction:rtl;margin-bottom:.4rem}
+.nc-sub{font-family:var(--arabic);color:rgba(255,255,255,.55);font-size:.83rem;direction:rtl;line-height:1.65;margin-bottom:1.3rem}
+.nc-tags{display:flex;gap:.6rem;flex-wrap:wrap}
+.nc-tag{
+  background:rgba(255,255,255,.08);
+  padding:.4rem .9rem;border-radius:8px;
+  font-size:.72rem;font-family:var(--arabic);
+}
+
+/* ─── VISION ─────────────────────────────── */
+.vision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.8rem}
+.vc{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:1.8rem;
+  transition:border-color .3s,transform .3s;
+}
+.vc:hover{border-color:rgba(213,43,30,.3);transform:translateY(-3px)}
+.vc-icon{font-size:2rem;display:block;margin-bottom:.9rem}
+.vc h3{font-family:var(--serif);font-size:1.25rem;font-weight:700;margin-bottom:.5rem}
+.vc p{font-size:.8rem;color:var(--muted);line-height:1.65}
+
+/* ─── BLOG ───────────────────────────────── */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.8rem}
+.bc{background:var(--card);border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.bc:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.06)}
+.bc-thumb{height:165px;display:flex;align-items:center;justify-content:center;font-size:2.8rem}
+.bc-body{padding:1.4rem}
+.bc-date{font-size:.63rem;color:var(--muted);letter-spacing:.8px;margin-bottom:.45rem}
+.bc-body h3{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin-bottom:.5rem;line-height:1.35}
+.bc-body p{font-size:.77rem;color:var(--muted);line-height:1.6}
+.bc-read{color:var(--red);font-size:.74rem;font-weight:700;margin-top:.75rem;display:inline-block;cursor:pointer}
+
+/* ─── CANADIAN BADGE ─────────────────────── */
+.ca-badge{
+  background:var(--dark);padding:2.2rem 3.5rem;
+  display:flex;align-items:center;justify-content:center;gap:2rem;
+  border-top:1px solid rgba(255,255,255,.05);
+  overflow:hidden;
+}
+.ca-flag{animation:wave 3.5s ease-in-out infinite;transform-origin:left center;flex-shrink:0}
+@keyframes wave{0%,100%{transform:perspective(600px) rotateY(0)}35%{transform:perspective(600px) rotateY(-9deg)}70%{transform:perspective(600px) rotateY(9deg)}}
+.ca-text{
+  color:rgba(255,255,255,.65);font-size:.88rem;font-weight:700;
+  letter-spacing:2.5px;animation:glow 3.5s ease-in-out infinite;
+}
+@keyframes glow{0%,100%{color:rgba(255,255,255,.65)}50%{color:#fff;text-shadow:0 0 18px rgba(213,43,30,.5)}}
+.ca-leaf{font-size:1.8rem;animation:leafspin 7s linear infinite;display:inline-block}
+@keyframes leafspin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+
+/* ─── NEWS PAGE ──────────────────────────── */
+.news-hero-sec{
+  background:linear-gradient(135deg,var(--navy) 0%,#2D1166 100%);
+  padding:5.5rem 3.5rem 3.5rem;
+  position:relative;overflow:hidden;
+}
+.news-hero-sec::after{
+  content:'';position:absolute;right:-80px;top:-80px;
+  width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(213,43,30,.18),transparent 70%);
+  pointer-events:none;
+}
+.nh-logo{font-family:var(--arabic);font-size:2.5rem;font-weight:700;color:#fff;direction:rtl;margin-bottom:.5rem}
+.nh-tagline{font-family:var(--arabic);color:rgba(255,255,255,.55);font-size:.95rem;direction:rtl;line-height:1.75}
+.nh-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  padding:.3rem .9rem;border-radius:20px;
+  font-size:.68rem;color:rgba(255,255,255,.65);margin-bottom:1.2rem;
+  font-family:var(--arabic);direction:rtl;
+}
+/* Tabs */
+.news-tabs{background:var(--dark);display:flex;padding:0 3.5rem;overflow-x:auto;gap:0}
+.ntab{
+  padding:.9rem 1.35rem;color:rgba(255,255,255,.4);
+  font-size:.77rem;font-weight:600;cursor:pointer;
+  border-bottom:2px solid transparent;transition:all .25s;
+  white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none;
+  font-family:var(--arabic);
+}
+.ntab:hover,.ntab.on{color:#fff;border-bottom-color:var(--red)}
+/* News grid */
+.news-sec{padding:3.5rem 3.5rem;background:var(--bg)}
+.ng{display:grid;grid-template-columns:2fr 1fr;gap:1.8rem}
+/* Featured */
+.nf{border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--card);cursor:pointer;transition:box-shadow .3s}
+.nf:hover{box-shadow:0 12px 40px rgba(0,0,0,.09)}
+.nf-img{width:100%;height:310px;object-fit:cover;transition:transform .4s}
+.nf:hover .nf-img{transform:scale(1.02)}
+.nf-body{padding:1.8rem}
+.nf-cat{display:inline-block;background:var(--rdim);color:var(--red);padding:.22rem .65rem;border-radius:20px;font-size:.62rem;font-weight:700;letter-spacing:1.5px;margin-bottom:.7rem;font-family:var(--arabic)}
+.nf-body h3{font-family:var(--arabic);font-size:1.5rem;line-height:1.4;margin-bottom:.75rem;font-weight:700;direction:rtl;text-align:right}
+.nf-body p{font-family:var(--arabic);color:var(--muted);line-height:1.8;font-size:.88rem;direction:rtl;text-align:right}
+.nf-meta{display:flex;gap:1rem;margin-top:.9rem;justify-content:flex-end;font-size:.68rem;color:var(--muted);font-family:var(--arabic)}
+/* Sidebar */
+.ns-list{display:flex;flex-direction:column;gap:.9rem}
+.ns-card{
+  background:var(--card);border:1px solid var(--border);border-radius:11px;
+  padding:1.1rem;cursor:pointer;transition:all .3s;
+  display:flex;gap:.8rem;align-items:flex-start;
+}
+.ns-card:hover{border-color:rgba(213,43,30,.25);transform:translateX(-3px)}
+.ns-thumb{width:68px;height:68px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.ns-cat{font-size:.58rem;color:var(--red);font-weight:700;letter-spacing:1px;margin-bottom:.25rem;font-family:var(--arabic)}
+.ns-card h4{font-family:var(--arabic);font-size:.87rem;line-height:1.4;direction:rtl;text-align:right;font-weight:600}
+.ns-date{font-size:.62rem;color:var(--muted);margin-top:.35rem;font-family:var(--arabic);direction:rtl;display:block}
+/* More news */
+.more-news-sec{padding:0 3.5rem 3.5rem;background:var(--bg)}
+.mn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:1.8rem}
+.mn-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .3s}
+.mn-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.07)}
+.mn-img{width:100%;height:150px;object-fit:cover;transition:transform .3s}
+.mn-card:hover .mn-img{transform:scale(1.04)}
+.mn-body{padding:1.1rem}
+.mn-cat{font-size:.58rem;color:var(--red);font-weight:700;letter-spacing:1px;margin-bottom:.35rem;font-family:var(--arabic)}
+.mn-body h4{font-family:var(--arabic);font-size:.93rem;line-height:1.4;direction:rtl;text-align:right;font-weight:600;margin-bottom:.35rem}
+.mn-body p{font-size:.73rem;color:var(--muted);line-height:1.55;direction:rtl;text-align:right;font-family:var(--arabic)}
+.mn-src{font-size:.6rem;color:var(--muted);margin-top:.5rem;font-family:var(--arabic);direction:rtl;display:block}
+
+/* ─── ARTICLE ────────────────────────────── */
+.art-wrap{max-width:860px;margin:0 auto;padding:4.5rem 3.5rem;direction:rtl}
+.art-back{
+  display:inline-flex;align-items:center;gap:.4rem;
+  color:var(--muted);font-size:.78rem;font-weight:600;
+  margin-bottom:2rem;cursor:pointer;background:none;border:none;font-family:inherit;
+}
+.art-back:hover{color:var(--red)}
+.art-wrap h1{font-family:var(--arabic);font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.35;margin-bottom:.9rem;text-align:right}
+.art-meta{display:flex;gap:1.2rem;margin-bottom:1.8rem;flex-wrap:wrap;justify-content:flex-end;font-family:var(--arabic);font-size:.77rem;color:var(--muted)}
+.art-cat{background:var(--rdim);color:var(--red);padding:.18rem .65rem;border-radius:20px;font-size:.65rem;font-weight:700}
+.art-img{width:100%;border-radius:12px;margin-bottom:1.8rem;max-height:430px;object-fit:cover}
+.art-body{font-family:var(--arabic);font-size:1.03rem;line-height:2;color:#333;text-align:right}
+.art-body p{margin-bottom:1.4rem}
+.art-source{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.95rem 1.15rem;margin-top:1.8rem;font-family:var(--arabic);font-size:.8rem;color:var(--muted);direction:rtl}
+.art-source a{color:var(--red)}
+
+/* ─── SERVICE DETAIL ─────────────────────── */
+.sd-hero{display:grid;grid-template-columns:1fr 1fr;min-height:60vh}
+.sdh-l{padding:4.5rem 3.5rem;display:flex;flex-direction:column;justify-content:center}
+.sdh-r{position:relative;overflow:hidden}
+.sdh-r img{width:100%;height:100%;object-fit:cover}
+.sdh-r-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(248,246,242,.3),transparent)}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin:2.5rem 0}
+.ba-card{border-radius:13px;overflow:hidden;position:relative;cursor:zoom-in}
+.ba-card img{width:100%;height:270px;object-fit:cover}
+.ba-lbl{
+  position:absolute;top:.9rem;left:.9rem;
+  background:var(--dark);color:#fff;
+  padding:.25rem .75rem;border-radius:20px;font-size:.67rem;font-weight:700;letter-spacing:1px;
+}
+.ba-lbl.after{background:var(--red)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
+.fc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center}
+.fc-icon{font-size:1.7rem;display:block;margin-bottom:.45rem}
+.fc h4{font-size:.83rem;font-weight:700;margin-bottom:.25rem}
+.fc p{font-size:.73rem;color:var(--muted);line-height:1.5}
+
+/* ─── BLOG POST PAGE ─────────────────────── */
+.post-wrap{max-width:780px;margin:0 auto;padding:4.5rem 3.5rem}
+.post-back{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.78rem;font-weight:600;margin-bottom:2rem;cursor:pointer;background:none;border:none;font-family:inherit}
+.post-back:hover{color:var(--red)}
+.post-cat-badge{display:inline-block;background:var(--rdim);color:var(--red);padding:.22rem .7rem;border-radius:20px;font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.8rem}
+.post-wrap h1{font-family:var(--serif);font-size:clamp(1.9rem,3.5vw,2.9rem);line-height:1.2;margin-bottom:.9rem}
+.post-meta{display:flex;gap:1.2rem;font-size:.72rem;color:var(--muted);margin-bottom:1.8rem;flex-wrap:wrap}
+.post-hero-img{width:100%;border-radius:12px;max-height:420px;object-fit:cover;margin-bottom:2rem}
+.post-body{font-size:.97rem;line-height:1.9;color:#2a2826}
+.post-body p{margin-bottom:1.3rem}
+.post-body h2{font-family:var(--serif);font-size:1.65rem;margin:2rem 0 .8rem}
+.post-body h3{font-family:var(--serif);font-size:1.3rem;margin:1.5rem 0 .6rem}
+.post-body ul{margin:.8rem 0 1.2rem 1.5rem}
+.post-body li{margin-bottom:.4rem;line-height:1.7}
+.post-body blockquote{border-left:3px solid var(--red);padding:.6rem 1.2rem;margin:1.4rem 0;background:var(--bg2);border-radius:0 8px 8px 0;font-style:italic;color:var(--muted)}
+.post-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.ptag{background:var(--bg2);border:1px solid var(--border);padding:.25rem .75rem;border-radius:20px;font-size:.68rem;color:var(--muted)}
+.post-cta{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:2rem;text-align:center;margin-top:2.5rem}
+.post-cta h3{font-family:var(--serif);font-size:1.6rem;margin-bottom:.6rem}
+.post-cta p{color:var(--muted);font-size:.88rem;margin-bottom:1.2rem}
+
+/* ─── PROJECT DETAIL PAGE ────────────────── */
+.prd-hero{position:relative;height:460px;overflow:hidden}
+.prd-hero img{width:100%;height:100%;object-fit:cover}
+.prd-hero-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,13,10,.85) 0%,transparent 55%)}
+.prd-hero-info{position:absolute;bottom:2.5rem;left:3.5rem;right:3.5rem;color:#fff}
+.prd-hero-info .pc-cat{color:rgba(255,255,255,.55)}
+.prd-hero-info h1{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin:.4rem 0 .6rem}
+.prd-body{padding:3.5rem 3.5rem;max-width:900px}
+.prd-imgs{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:2rem 0}
+.prd-imgs img{border-radius:10px;width:100%;height:240px;object-fit:cover}
+
+/* ─── CLICKABLE MARQUEE ──────────────────── */
+.mq-link{
+  color:rgba(255,255,255,.82);cursor:pointer;
+  display:inline-flex;align-items:center;gap:.5rem;
+  transition:color .2s;white-space:nowrap;
+  background:none;border:none;font-family:inherit;
+  font-size:.65rem;font-weight:700;letter-spacing:2.5px;
+}
+.mq-link:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.mq-sep{color:rgba(255,255,255,.3);margin:0 .6rem}
+
+
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem}
+.clink{
+  display:flex;align-items:center;gap:.9rem;
+  padding:.9rem 1.1rem;border:1px solid var(--border);
+  border-radius:10px;margin-bottom:.75rem;
+  transition:all .3s;text-decoration:none;color:var(--text);
+}
+.clink:hover{border-color:var(--red);background:var(--rdim)}
+.ci{width:38px;height:38px;border-radius:8px;background:var(--rdim);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ct-sm{font-size:.6rem;color:var(--muted);letter-spacing:.8px;display:block}
+.ct-main{font-size:.85rem;font-weight:600}
+.soc-row{display:flex;gap:.6rem;margin-top:1.4rem}
+.soc{
+  width:38px;height:38px;border-radius:8px;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.82rem;font-weight:700;color:var(--muted);transition:all .3s;
+}
+.soc:hover{border-color:var(--red);color:var(--red);background:var(--rdim)}
+/* Form */
+.form{display:flex;flex-direction:column;gap:.9rem}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.fg{display:flex;flex-direction:column;gap:.35rem}
+.fg label{font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.5px}
+.fg input,.fg textarea,.fg select{
+  background:var(--card);border:1.5px solid var(--border);
+  color:var(--text);padding:.75rem .95rem;border-radius:8px;
+  font-family:inherit;font-size:.86rem;outline:none;
+  transition:border-color .25s;resize:none;
+}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--red)}
+.fg textarea{min-height:100px}
+
+/* ─── JOBS ───────────────────────────────── */
+.jobs-list{display:flex;flex-direction:column;gap:.9rem;margin-top:2.8rem}
+.jc{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:1.4rem 1.8rem;display:flex;align-items:center;
+  justify-content:space-between;transition:border-color .3s;
+}
+.jc:hover{border-color:rgba(213,43,30,.3)}
+.jt{font-size:.97rem;font-weight:700;margin-bottom:.25rem}
+.jm{font-size:.77rem;color:var(--muted)}
+.jtag{background:var(--rdim);color:var(--red);padding:.28rem .85rem;border-radius:20px;font-size:.68rem;font-weight:700}
+
+/* ─── BOOK ───────────────────────────────── */
+.book-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:start}
+.steps{display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem}
+.step{display:flex;align-items:flex-start;gap:.9rem}
+.step-n{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0;margin-top:2px}
+.step-t h4{font-size:.88rem;font-weight:700;margin-bottom:.18rem}
+.step-t p{font-size:.78rem;color:var(--muted);line-height:1.55}
+
+/* ─── PAGE HEADER ────────────────────────── */
+.ph{
+  background:var(--dark);padding:5.5rem 3.5rem 3.5rem;
+  color:#fff;position:relative;overflow:hidden;
+}
+.ph::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(213,43,30,.14),transparent 70%);
+  pointer-events:none;
+}
+.ph h1{font-family:var(--serif);color:#fff;font-size:clamp(2rem,4vw,3.5rem);margin-bottom:.7rem}
+.ph p{color:rgba(255,255,255,.4);font-size:.9rem;max-width:480px;line-height:1.7}
+.bc-nav{display:flex;align-items:center;gap:.4rem;font-size:.67rem;color:rgba(255,255,255,.3);margin-bottom:1.3rem}
+.bc-nav span{color:var(--red)}
+
+/* ─── FOOTER ─────────────────────────────── */
+footer{
+  background:var(--dark);padding:2.8rem 3.5rem;
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.ft-brand p{font-size:.77rem;color:rgba(255,255,255,.3);line-height:1.7;margin-top:.7rem}
+.ft-col h4{font-size:.68rem;letter-spacing:2px;color:rgba(255,255,255,.28);text-transform:uppercase;margin-bottom:1rem}
+.ft-col a{display:block;color:rgba(255,255,255,.42);font-size:.8rem;margin-bottom:.65rem;transition:color .25s;cursor:pointer}
+.ft-col a:hover{color:var(--red)}
+.ft-bottom{
+  background:var(--dark);padding:1.1rem 3.5rem;
+  border-top:1px solid rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem;
+}
+.ft-copy{font-size:.68rem;color:rgba(255,255,255,.22)}
+
+/* ─── REVEAL ─────────────────────────────── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ─── RESPONSIVE ─────────────────────────── */
+@media(max-width:900px){
+  #nav,footer,.sec,.ph,.news-sec,.news-tabs,.more-news-sec,
+  .news-hero-sec,#lang-bar,.news-ad,.ca-badge,#hero .hero-l{
+    padding-left:1.4rem;padding-right:1.4rem;
+  }
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-r{height:280px}
+  .about-grid,.contact-grid,.book-grid,.sd-hero,.news-promo-grid{grid-template-columns:1fr;gap:2.5rem}
+  .vision-grid,.blog-grid,.mn-grid,.feat-grid{grid-template-columns:1fr}
+  .proj-grid,.ng{grid-template-columns:1fr}
+  .pc.wide{grid-column:span 1}
+  .fr2{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr;padding:2rem 1.4rem;gap:2rem}
+  .ft-bottom{padding:1rem 1.4rem}
+  .sv-card{flex:0 0 calc(88%)}
+  .ba-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div id="lang-bar">
+  <button class="lbtn on" id="btn-en" onclick="setLang('en')">EN</button>
+  <button class="lbtn" id="btn-ar" onclick="setLang('ar')">عربي</button>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo" onclick="go('home')">
+    <img class="nav-logo-img"
+      src="https://static.wixstatic.com/media/46ca36_0aee10672485422597f7fdcb5af6b30c~mv2.png/v1/crop/x_0,y_26,w_4514,h_1462/fill/w_350,h_114,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Document.png"
+      alt="Omdur Media"
+      onerror="this.style.display='none';document.querySelector('.nav-logo-svg').style.display='flex'"/>
+    <div class="nav-logo-svg">
+      <svg width="32" height="32" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" stroke="#D52B1E" stroke-width="4" fill="none"/><text x="18" y="44" font-family="Georgia" font-size="32" font-weight="bold" fill="#D52B1E">O</text></svg>
+      <div><div style="font-weight:800;font-size:.95rem;letter-spacing:2px;color:var(--dark)">MDUR</div><div style="font-size:.55rem;letter-spacing:3px;color:var(--muted)">MEDIA</div></div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="go('home')" id="nl-home" data-en="Home" data-ar="الرئيسية">Home</a></li>
+    <li><a onclick="go('services')" id="nl-services" data-en="Services" data-ar="الخدمات">Services</a></li>
+    <li><a onclick="go('projects')" id="nl-projects" data-en="Projects" data-ar="المشاريع">Projects</a></li>
+    <li>
+      <a id="nl-about" data-en="About ▾" data-ar="من نحن ▾">About ▾</a>
+      <div class="dd">
+        <a onclick="go('about')" data-en="About Us" data-ar="من نحن">About Us</a>
+        <a onclick="go('vision')" data-en="Our Vision" data-ar="رؤيتنا">Our Vision</a>
+        <a onclick="go('career')" data-en="Career" data-ar="وظائف">Career</a>
+      </div>
+    </li>
+    <li><a onclick="go('blog')" id="nl-blog" data-en="Blog" data-ar="المدونة">Blog</a></li>
+    <li><a onclick="go('news')" id="nl-news" data-en="📰 News" data-ar="📰 الأخبار">📰 News</a></li>
+    <li><a onclick="go('contact')" id="nl-contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="ca-chip">
+      <svg width="13" height="9" viewBox="0 0 60 40"><rect width="60" height="40" fill="white"/><rect width="15" height="40" fill="#D52B1E"/><rect x="45" width="15" height="40" fill="#D52B1E"/><g transform="translate(30,20) scale(0.48)"><path d="M0,-16 L2.5,-7 L11,-9 L7,-3 L14,0 L8,2 L10,10 L0,6 L-10,10 L-8,2 L-14,0 L-7,-3 L-11,-9 L-2.5,-7 Z" fill="#D52B1E"/></g></svg>
+      CA
+    </div>
+    <button class="btn-book" onclick="go('book')" data-en="Book Online" data-ar="احجز الآن">Book Online</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════ -->
+<div id="pg-home" class="pg on">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-l">
+      <div class="hero-tag"><div class="htdot"></div><span data-en="Toronto's Creative Media Agency" data-ar="وكالة أم در الإعلامية · تورنتو">Toronto's Creative Media Agency</span></div>
+      <h1 class="hero-h" data-en-h="Innovation Ideas,<br/><em>Crafting</em><br/>Excellence" data-ar-h="أفكار مبتكرة،<br/><em>صياغة</em><br/>التميز">Innovation Ideas,<br/><em>Crafting</em><br/>Excellence</h1>
+      <p class="hero-sub" data-en="From podcast production to digital branding and social media management — we help you build a powerful presence in the digital world." data-ar="من إنتاج البودكاست إلى العلامات التجارية الرقمية وإدارة وسائل التواصل الاجتماعي — نساعدك في بناء حضور قوي في العالم الرقمي.">From podcast production to digital branding and social media management — we help you build a powerful presence in the digital world.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="go('services')" data-en="Explore Services" data-ar="استكشف الخدمات">Explore Services</button>
+        <button class="btn-ghost" onclick="go('projects')" data-en="View Projects →" data-ar="← المشاريع">View Projects →</button>
+      </div>
+    </div>
+    <div class="hero-r">
+      <img src="https://static.wixstatic.com/media/nsplsh_0323517d6f6146cda48fdcd0e7925a00~mv2.jpg/v1/fill/w_1920,h_1177,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/nsplsh_0323517d6f6146cda48fdcd0e7925a00~mv2.jpg" alt="Omdur Media"/>
+      <div class="hero-r-ov"></div>
+      <div class="hero-stats">
+        <div class="hst"><div class="n">4+</div><div class="l" data-en="SERVICES" data-ar="خدمة">SERVICES</div></div>
+        <div class="hst"><div class="n">5</div><div class="l" data-en="PROJECTS" data-ar="مشروع">PROJECTS</div></div>
+        <div class="hst"><div class="n">🍁</div><div class="l" data-en="TORONTO" data-ar="تورنتو">TORONTO</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee / News Ticker -->
+  <div class="marquee" style="cursor:default">
+    <div class="mq-inner" id="mq-inner">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+  <!-- News Ad Banner (after hero & marquee) -->
+  <div class="news-ad" id="news-ad">
+    <div class="nad-left">
+      <div class="nad-icon">📰</div>
+      <div>
+        <div class="nad-title">أم در نيوز</div>
+        <div class="nad-sub">الموقع السوداني الكندي الأول للأخبار والخدمات بالعربية</div>
+        <div class="nad-en">Omdur News — Sudanese-Canadian Arabic News Portal · Serving Arab & Sudanese communities in Canada</div>
+      </div>
+    </div>
+    <div class="nad-tags">
+      <span class="nad-tag">🇸🇩 أخبار السودان</span>
+      <span class="nad-tag">🍁 أخبار كندا</span>
+      <span class="nad-tag">🌍 أخبار دولية</span>
+    </div>
+    <div class="nad-right">
+      <button class="nad-cta" onclick="go('news')">زيارة أم در نيوز ←</button>
+      <button class="nad-close" onclick="document.getElementById('news-ad').style.display='none'">✕</button>
+    </div>
+  </div>
+
+  <!-- Services Slider -->
+  <div class="sec rv">
+    <div class="slider-head">
+      <div>
+        <div class="chip" data-en="What We Do" data-ar="ما نقدمه">What We Do</div>
+        <h2 class="sec-h" data-en="Our Services" data-ar="خدماتنا">Our Services</h2>
+        <p class="sec-sub" data-en="Innovative solutions tailored to your unique needs." data-ar="حلول مبتكرة مصممة لاحتياجاتك الفريدة.">Innovative solutions tailored to your unique needs.</p>
+      </div>
+      <div class="sl-nav">
+        <button class="sl-btn" onclick="slide(-1)">←</button>
+        <button class="sl-btn" onclick="slide(1)">→</button>
+      </div>
+    </div>
+    <div class="sl-wrap">
+      <div class="sl-track" id="sl-track">
+        <div class="sv-card" onclick="openSvc(0)">
+          <div class="sv-num">01</div>
+          <div class="sv-img-box">
+            <img src="https://static.wixstatic.com/media/11062b_eaa70e0771cd4eac8854204c43a023dd~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Vlog.jpg" alt="Podcast"/>
+            <div class="sv-ov"><span>Explore →</span></div>
+          </div>
+          <div class="sv-body">
+            <h3 data-en="Podcast Production" data-ar="إنتاج البودكاست">Podcast Production</h3>
+            <p data-en="From recording to publishing — professional studios that make your podcast stand out." data-ar="من التسجيل إلى النشر — استوديوهات احترافية تجعل بودكاستك يتميز.">From recording to publishing — professional studios that make your podcast stand out.</p>
+            <span class="sv-link" data-en="View Service →" data-ar="← عرض الخدمة">View Service →</span>
+          </div>
+        </div>
+        <div class="sv-card" onclick="openSvc(1)">
+          <div class="sv-num">02</div>
+          <div class="sv-img-box">
+            <img src="https://static.wixstatic.com/media/nsplsh_4ce9ba90b904431f84f9ee4e8eaf9fa1~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Image%20by%20John.jpg" alt="News"/>
+            <div class="sv-ov"><span>Explore →</span></div>
+          </div>
+          <div class="sv-body">
+            <h3 data-en="News Website" data-ar="موقع الأخبار">News Website</h3>
+            <p data-en="Comprehensive Arabic news coverage for the Sudanese & Arab communities in Canada." data-ar="تغطية إخبارية عربية شاملة للجالية السودانية والعربية في كندا.">Comprehensive Arabic news coverage for the Sudanese & Arab communities in Canada.</p>
+            <span class="sv-link" data-en="View Service →" data-ar="← عرض الخدمة">View Service →</span>
+          </div>
+        </div>
+        <div class="sv-card" onclick="openSvc(2)">
+          <div class="sv-num">03</div>
+          <div class="sv-img-box">
+            <img src="https://static.wixstatic.com/media/nsplsh_71575976514d494a796645~mv2_d_4442_3332_s_4_2.jpg/v1/fill/w_600,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Image%20by%20Jamie%20Street.jpg" alt="Branding"/>
+            <div class="sv-ov"><span>Explore →</span></div>
+          </div>
+          <div class="sv-body">
+            <h3 data-en="Photography & Branding" data-ar="التصوير والعلامة التجارية">Photography & Branding</h3>
+            <p data-en="Logo design, marketing materials, and complete visual identity for businesses." data-ar="تصميم الشعارات والمواد التسويقية والهوية البصرية الكاملة.">Logo design, marketing materials, and complete visual identity for businesses.</p>
+            <span class="sv-link" data-en="View Service →" data-ar="← عرض الخدمة">View Service →</span>
+          </div>
+        </div>
+        <div class="sv-card" onclick="openSvc(3)">
+          <div class="sv-num">04</div>
+          <div class="sv-img-box">
+            <img src="https://static.wixstatic.com/media/nsplsh_46507431304c584b306367~mv2_d_5184_3456_s_4_2.jpg/v1/fill/w_600,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Image%20by%20ROBIN%20WORRALL.jpg" alt="Digital"/>
+            <div class="sv-ov"><span>Explore →</span></div>
+          </div>
+          <div class="sv-body">
+            <h3 data-en="Digital Media" data-ar="الإعلام الرقمي">Digital Media</h3>
+            <p data-en="Social media management and ad campaigns on Facebook, Instagram, LinkedIn." data-ar="إدارة وسائل التواصل الاجتماعي وحملات إعلانية على فيسبوك وإنستغرام ولينكدإن.">Social media management and ad campaigns on Facebook, Instagram, LinkedIn.</p>
+            <span class="sv-link" data-en="View Service →" data-ar="← عرض الخدمة">View Service →</span>
+          </div>
+        </div>
+        <div class="sv-card" onclick="openSvc(4)">
+          <div class="sv-num">05</div>
+          <div class="sv-img-box">
+            <img src="https://static.wixstatic.com/media/46ca36_48f9ec8f362b4587bda74ae30b65f965~mv2.jpg/v1/crop/x_0,y_132,w_2850,h_3310/fill/w_600,h_400,al_c,q_80,enc_avif,quality_auto/Travlyn%20%20cover_design.jpg" alt="Magazine"/>
+            <div class="sv-ov"><span>Explore →</span></div>
+          </div>
+          <div class="sv-body">
+            <h3 data-en="Magazine Design" data-ar="تصميم المجلات">Magazine Design</h3>
+            <p data-en="Custom layouts, bold typography, and cohesive branding from cover to final files." data-ar="تخطيطات مخصصة وطباعة جريئة وهوية متماسكة من الغلاف إلى الملفات النهائية.">Custom layouts, bold typography, and cohesive branding from cover to final files.</p>
+            <span class="sv-link" data-en="View Service →" data-ar="← عرض الخدمة">View Service →</span>
+          </div>
+        </div>
+        <div class="sv-card" onclick="openSvc(5)">
+          <div class="sv-num">06</div>
+          <div class="sv-img-box">
+            <img src="https://static.wixstatic.com/media/46ca36_b1fdbbe821af4ea087a252483e134087~mv2.jpg/v1/crop/x_19,y_240,w_950,h_289/fill/w_600,h_400,al_c,q_80,enc_avif,quality_auto/Shawgi%20Vehicle%20Ad%20Wrap.jpg" alt="Car Wrap"/>
+            <div class="sv-ov"><span>Explore →</span></div>
+          </div>
+          <div class="sv-body">
+            <h3 data-en="Car Wrap Design" data-ar="تصميم لصقات السيارات">Car Wrap Design</h3>
+            <p data-en="Bold vehicle wraps that amplify your brand on every drive." data-ar="لصقات سيارات جريئة تعزز علامتك التجارية في كل رحلة.">Bold vehicle wraps that amplify your brand on every drive.</p>
+            <span class="sv-link" data-en="View Service →" data-ar="← عرض الخدمة">View Service →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sl-dots" id="sl-dots"></div>
+  </div>
+
+  <!-- Projects preview -->
+  <div class="sec sec-alt rv">
+    <div class="chip" data-en="Portfolio" data-ar="أعمالنا">Portfolio</div>
+    <h2 class="sec-h" data-en="Featured Projects" data-ar="مشاريع مختارة">Featured Projects</h2>
+    <div class="proj-grid rv d1">
+      <div class="pc wide" onclick="go('projects')">
+        <img class="pc-img" src="https://static.wixstatic.com/media/46ca36_48f9ec8f362b4587bda74ae30b65f965~mv2.jpg/v1/crop/x_0,y_132,w_2850,h_3310/fill/w_900,h_500,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Travlyn%20%20cover_design.jpg" alt="Magazine"/>
+        <div class="pc-info"><div class="pc-cat">EDITORIAL</div><h3>Magazine Design</h3></div>
+      </div>
+      <div class="pc" onclick="go('projects')">
+        <img class="pc-img" src="https://static.wixstatic.com/media/46ca36_af32d8c2fc58428e9c882e74a202c7d0~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/postcard%20Front.jpg" alt="Postcard"/>
+        <div class="pc-info"><div class="pc-cat">PRINT</div><h3>Custom Postcards</h3></div>
+      </div>
+      <div class="pc" onclick="go('projects')">
+        <img class="pc-img" src="https://static.wixstatic.com/media/46ca36_3f6c73d27c3a4d6db638f6a0660a758f~mv2.jpg/v1/fill/w_438,h_633,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/DD%20Coffee%20table%20cover.jpg" alt="Book"/>
+        <div class="pc-info"><div class="pc-cat">PUBLISHING</div><h3>Book Design</h3></div>
+      </div>
+      <div class="pc wide" onclick="go('projects')">
+        <img class="pc-img" style="height:240px" src="https://static.wixstatic.com/media/46ca36_b1fdbbe821af4ea087a252483e134087~mv2.jpg/v1/crop/x_19,y_240,w_950,h_289/fill/w_1000,h_320,al_c,q_80,enc_avif,quality_auto/Shawgi%20Vehicle%20Ad%20Wrap.jpg" alt="Car"/>
+        <div class="pc-info"><div class="pc-cat">VEHICLE GRAPHICS</div><h3>Custom Car Wrap</h3></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About snippet -->
+  <div class="sec rv">
+    <div class="about-grid">
+      <div class="about-img-wrap rv">
+        <img class="about-img" src="https://static.wixstatic.com/media/46ca36_3c455e0a3c6140349479e9771dbab2c6f000.jpg/v1/fill/w_700,h_600,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/46ca36_3c455e0a3c6140349479e9771dbab2c6f000.jpg" alt="About"/>
+        <div class="about-badge"><span class="ab-n">Omdur</span><span class="ab-l">TORONTO 🍁</span></div>
+      </div>
+      <div class="rv d1" style="padding-top:1rem">
+        <div class="chip" data-en="About Us" data-ar="من نحن">About Us</div>
+        <h2 class="sec-h" data-en="Built for the Canadian Market" data-ar="مبني للسوق الكندي">Built for the<br/>Canadian Market</h2>
+        <p style="color:var(--muted);line-height:1.8;font-size:.91rem;margin-bottom:1rem" data-en="At Omdur Media, we craft exceptional media solutions that empower businesses and the Sudanese/Arab communities across Canada." data-ar="في أم در ميديا، نصنع حلولاً إعلامية استثنائية تمكّن الشركات والجاليات السودانية والعربية في أنحاء كندا.">At Omdur Media, we craft exceptional media solutions that empower businesses and the Sudanese/Arab communities across Canada.</p>
+        <div class="about-pills"><span class="pill">Podcast</span><span class="pill">Branding</span><span class="pill">Social Media</span><span class="pill">News</span><span class="pill">Print</span><span class="pill">Car Wraps</span></div>
+        <button class="btn-primary" onclick="go('about')" data-en="Learn More →" data-ar="← اعرف أكثر">Learn More →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- News Promo -->
+  <div class="sec sec-alt rv">
+    <div class="news-promo-grid">
+      <div>
+        <div class="chip">🗞️ أم در نيوز</div>
+        <h2 class="sec-h" style="font-family:var(--arabic);direction:rtl;text-align:right">موقعك السوداني الكندي للأخبار</h2>
+        <p style="color:var(--muted);line-height:1.8;font-family:var(--arabic);direction:rtl;text-align:right;font-size:.93rem;margin-bottom:1.5rem">أخبار الجالية السودانية والعربية في كندا · أخبار السودان · تقارير محلية · تورنتو ومدن كندا</p>
+        <button class="btn-primary" onclick="go('news')" style="font-family:var(--arabic)">زيارة أم در نيوز ←</button>
+      </div>
+      <div class="news-card">
+        <div style="position:relative;z-index:1">
+          <div style="font-size:2.5rem;margin-bottom:.8rem">📰</div>
+          <div class="nc-logo">أم در نيوز</div>
+          <p class="nc-sub">الموقع السوداني الكندي الأول<br/>للأخبار والخدمات بالعربية</p>
+          <div class="nc-tags">
+            <span class="nc-tag">🇸🇩 أخبار السودان</span>
+            <span class="nc-tag">🍁 أخبار كندا</span>
+            <span class="nc-tag">🌍 دولي</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog preview -->
+  <div class="sec rv">
+    <div class="chip" data-en="Blog" data-ar="المدونة">Blog</div>
+    <h2 class="sec-h" data-en="Latest Insights" data-ar="أحدث المقالات">Latest Insights</h2>
+    <div class="blog-grid rv d1">
+      <div class="bc"><div class="bc-thumb" style="background:#FEF3F2">🎨</div><div class="bc-body"><div class="bc-date">NOV 15, 2025</div><h3>How to Design an Effective Brand Identity</h3><p>When launching a startup, one of the first critical steps is designing a strong brand identity.</p><span class="bc-read" onclick="go('blog')">Read More →</span></div></div>
+      <div class="bc"><div class="bc-thumb" style="background:#F0FDF4">🎧</div><div class="bc-body"><div class="bc-date">NOV 15, 2025</div><h3>Podcasting for Impact: The Future of Content</h3><p>Podcasting has emerged as one of the most influential forms of content creation in recent years.</p><span class="bc-read" onclick="go('blog')">Read More →</span></div></div>
+      <div class="bc"><div class="bc-thumb" style="background:#EFF6FF">📈</div><div class="bc-body"><div class="bc-date">NOV 15, 2025</div><h3>5 Digital Marketing Strategies Every Startup Needs</h3><p>Having a robust digital marketing strategy is essential for success in today's digital world.</p><span class="bc-read" onclick="go('blog')">Read More →</span></div></div>
+    </div>
+  </div>
+
+  <!-- Canadian Badge -->
+  <div class="ca-badge">
+    <svg class="ca-flag" width="76" height="50" viewBox="0 0 114 76"><rect width="114" height="76" fill="white" rx="4"/><rect width="28" height="76" fill="#D52B1E" rx="4"/><rect x="86" width="28" height="76" fill="#D52B1E" rx="4"/><g transform="translate(57,38) scale(1.05)"><path d="M0,-16 L2.5,-7 L11,-9 L7,-3 L14,0 L8,2 L10,10 L0,6 L-10,10 L-8,2 L-14,0 L-7,-3 L-11,-9 L-2.5,-7 Z" fill="#D52B1E"/><rect x="-2.5" y="6" width="5" height="10" fill="#D52B1E"/></g></svg>
+    <div class="ca-text">🍁 PROUDLY CANADIAN — TORONTO, ONTARIO 🍁</div>
+    <div class="ca-leaf">🍁</div>
+  </div>
+
+  <div id="ft-home"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SERVICES PAGE
+══════════════════════════════════════ -->
+<div id="pg-services" class="pg">
+  <div class="ph"><div class="bc-nav">Home <span>/</span> Services</div><h1 data-en="Our Services" data-ar="خدماتنا">Our Services</h1><p data-en="Innovative solutions tailored to your unique needs." data-ar="حلول مبتكرة مصممة لاحتياجاتك.">Innovative solutions tailored to your unique needs.</p></div>
+  <div class="sec">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.4rem" class="rv">
+      <div class="sv-card" style="flex:none" onclick="openSvc(0)"><div class="sv-num">01</div><div class="sv-img-box"><img src="https://static.wixstatic.com/media/11062b_eaa70e0771cd4eac8854204c43a023dd~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,enc_avif/Vlog.jpg" alt="Podcast"/><div class="sv-ov"><span>Explore →</span></div></div><div class="sv-body"><h3>Podcast Production</h3><p>From preparation and recording to editing and publishing, our expert team ensures your podcast stands out.</p><span class="sv-link">View Service →</span></div></div>
+      <div class="sv-card" style="flex:none" onclick="openSvc(1)"><div class="sv-num">02</div><div class="sv-img-box"><img src="https://static.wixstatic.com/media/nsplsh_4ce9ba90b904431f84f9ee4e8eaf9fa1~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,enc_avif/Image%20by%20John.jpg" alt="News"/><div class="sv-ov"><span>Explore →</span></div></div><div class="sv-body"><h3>News Website</h3><p>Comprehensive Arabic coverage for the Sudanese and Arab communities — daily news, interviews, stories.</p><span class="sv-link">View Service →</span></div></div>
+      <div class="sv-card" style="flex:none" onclick="openSvc(2)"><div class="sv-num">03</div><div class="sv-img-box"><img src="https://static.wixstatic.com/media/nsplsh_71575976514d494a796645~mv2_d_4442_3332_s_4_2.jpg/v1/fill/w_600,h_400,al_c,q_80,enc_avif/Image%20by%20Jamie%20Street.jpg" alt="Branding"/><div class="sv-ov"><span>Explore →</span></div></div><div class="sv-body"><h3>Photography & Branding</h3><p>Logo design, marketing materials, and complete visual identity for businesses and individuals.</p><span class="sv-link">View Service →</span></div></div>
+      <div class="sv-card" style="flex:none" onclick="openSvc(3)"><div class="sv-num">04</div><div class="sv-img-box"><img src="https://static.wixstatic.com/media/nsplsh_46507431304c584b306367~mv2_d_5184_3456_s_4_2.jpg/v1/fill/w_600,h_400,al_c,q_80,enc_avif/Image%20by%20ROBIN%20WORRALL.jpg" alt="Digital"/><div class="sv-ov"><span>Explore →</span></div></div><div class="sv-body"><h3>Digital Media</h3><p>Social media management and advertising campaigns on Facebook, Instagram, and LinkedIn.</p><span class="sv-link">View Service →</span></div></div>
+    </div>
+  </div>
+  <div id="ft-services"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SERVICE DETAIL PAGE
+══════════════════════════════════════ -->
+<div id="pg-svc-detail" class="pg">
+  <div class="sd-hero">
+    <div class="sdh-l" id="sdh-l"></div>
+    <div class="sdh-r"><img id="sdh-img" src="" alt=""/><div class="sdh-r-ov"></div></div>
+  </div>
+  <div class="sec" id="sdh-body"></div>
+  <div id="ft-svc-detail"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PROJECTS PAGE
+══════════════════════════════════════ -->
+<div id="pg-projects" class="pg">
+  <div class="ph" style="background-image:url('https://static.wixstatic.com/media/f61af8_a8dc02ea59114d078436dd94b2bd297d~mv2_d_6528_4348_s_4_2.jpg/v1/fill/w_1920,h_600,al_c,q_90,enc_avif/f61af8.jpg');background-size:cover;background-position:center"><div style="position:absolute;inset:0;background:rgba(14,13,10,.82)"></div><div style="position:relative;z-index:2"><div class="bc-nav">Home <span>/</span> Projects</div><h1>My Portfolio</h1><p>A showcase of our creative work — from magazine designs to vehicle wraps.</p></div></div>
+  <div class="sec">
+    <div class="proj-grid rv">
+      <div class="pc wide" onclick="openProject(0)" style="cursor:pointer">
+        <img class="pc-img" style="height:360px" src="https://static.wixstatic.com/media/46ca36_48f9ec8f362b4587bda74ae30b65f965~mv2.jpg/v1/crop/x_0,y_132,w_2850,h_3310/fill/w_900,h_500,al_c,q_80,enc_avif/Travlyn%20%20cover_design.jpg" alt="Magazine"/>
+        <div class="pc-info"><div class="pc-cat">EDITORIAL DESIGN</div><h3>Magazine Design</h3><p>Custom layouts, bold typography, and cohesive branding from cover concept to final print-ready files.</p></div>
+      </div>
+      <div class="pc" onclick="openProject(1)" style="cursor:pointer">
+        <img class="pc-img" src="https://static.wixstatic.com/media/46ca36_af32d8c2fc58428e9c882e74a202c7d0~mv2.jpg/v1/fill/w_600,h_400,al_c,q_80,enc_avif/postcard%20Front.jpg" alt="Postcard"/>
+        <div class="pc-info"><div class="pc-cat">PRINT DESIGN</div><h3>Custom Postcards</h3><p>Striking visuals and smart copy that grab attention in any mailbox.</p></div>
+      </div>
+      <div class="pc" onclick="openProject(2)" style="cursor:pointer">
+        <img class="pc-img" src="https://static.wixstatic.com/media/46ca36_99f613aca579421083a0b43fbd39aeff~mv2.jpg/v1/fill/w_537,h_637,al_c,q_80,enc_avif/Flat%20design%20copy.jpg" alt="Mockup"/>
+        <div class="pc-info"><div class="pc-cat">3D MOCKUPS</div><h3>Realistic Mockups</h3><p>Hyper-realistic mockups perfect for pitches, e-commerce, or investor decks.</p></div>
+      </div>
+      <div class="pc" onclick="openProject(3)" style="cursor:pointer">
+        <img class="pc-img" src="https://static.wixstatic.com/media/46ca36_3f6c73d27c3a4d6db638f6a0660a758f~mv2.jpg/v1/fill/w_438,h_633,al_c,q_80,enc_avif/DD%20Coffee%20table%20cover.jpg" alt="Book"/>
+        <div class="pc-info"><div class="pc-cat">PUBLISHING</div><h3>Book Design</h3><p>Visually captivating books with custom cover art, interior layouts, and typography.</p></div>
+      </div>
+      <div class="pc wide" onclick="openProject(4)" style="cursor:pointer">
+        <img class="pc-img" style="height:250px" src="https://static.wixstatic.com/media/46ca36_b1fdbbe821af4ea087a252483e134087~mv2.jpg/v1/crop/x_19,y_240,w_950,h_289/fill/w_1000,h_320,al_c,q_80,enc_avif/Shawgi%20Vehicle%20Ad%20Wrap.jpg" alt="Car"/>
+        <div class="pc-info"><div class="pc-cat">VEHICLE GRAPHICS</div><h3>Custom Car Wrap Design</h3><p>Bold, precision-crafted wraps that amplify your brand on every drive.</p></div>
+      </div>
+    </div>
+  </div>
+  <div id="ft-projects"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PROJECT DETAIL PAGE
+══════════════════════════════════════ -->
+<div id="pg-project-detail" class="pg">
+  <div id="prd-content"></div>
+  <div id="ft-project-detail"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ABOUT / VISION / CAREER
+══════════════════════════════════════ -->
+<div id="pg-about" class="pg">
+  <div class="ph"><div class="bc-nav">Home <span>/</span> About Us</div><h1>About Us</h1><p>Dedicated to crafting exceptional media solutions that bring your ideas to life.</p></div>
+  <div class="sec"><div class="about-grid rv"><div class="about-img-wrap"><img class="about-img" src="https://static.wixstatic.com/media/46ca36_3c455e0a3c6140349479e9771dbab2c6f000.jpg/v1/fill/w_700,h_600,al_c,q_85,enc_avif/46ca36_3c455e0a3c6140349479e9771dbab2c6f000.jpg" alt="About"/><div class="about-badge"><span class="ab-n">Omdur</span><span class="ab-l">TORONTO 🍁</span></div></div><div class="rv d1" style="padding-top:1rem"><div class="chip">About Us</div><h2 class="sec-h">Our Story</h2><p style="color:var(--muted);line-height:1.8;font-size:.91rem;margin-bottom:1rem">At Omdur Media, we are dedicated to crafting exceptional media solutions that bring your ideas to life. Our mission is to empower businesses, startups, and the Sudanese/Arab communities in Canada with creative services that enable them to succeed in the digital landscape.</p><p style="color:var(--muted);line-height:1.8;font-size:.91rem;margin-bottom:1.5rem">With expertise in podcast production, digital branding, and social media management, we provide a comprehensive suite of services ensuring your message is heard, your brand is seen, and your business thrives.</p><div class="about-pills"><span class="pill">Podcast</span><span class="pill">Branding</span><span class="pill">Social Media</span><span class="pill">News</span><span class="pill">Print</span><span class="pill">Car Wraps</span></div><button class="btn-primary" onclick="go('vision')">Our Vision →</button></div></div></div>
+  <div id="ft-about"></div>
+</div>
+
+<div id="pg-vision" class="pg">
+  <div class="ph"><div class="bc-nav">Home <span>/</span> About <span>/</span> Vision</div><h1>Innovation Ideas,<br/>Crafting Excellence</h1></div>
+  <div class="sec"><div style="max-width:680px;margin-bottom:3rem" class="rv"><div class="chip">Our Mission</div><h2 class="sec-h">Our Mission</h2><p style="color:var(--muted);line-height:1.85;font-size:.91rem">Our mission is to provide top-notch media services that meet the evolving needs of businesses and communities. Through innovative podcasting solutions, captivating digital designs, and expert social media management, we foster connections, create opportunities, and help our clients reach their full potential in the digital world.</p></div><div class="rv"><div class="chip">Why Choose Us</div><h2 class="sec-h">Why Choose Omdur Media?</h2></div><div class="vision-grid rv d1"><div class="vc"><span class="vc-icon">👥</span><h3>Expert Team</h3><p>Talented designers, producers, journalists, and marketers committed to delivering outstanding results tailored to your goals.</p></div><div class="vc"><span class="vc-icon">🎯</span><h3>Comprehensive Services</h3><p>From full-service podcast production to branding and digital marketing — a complete range of services for your brand to grow.</p></div><div class="vc"><span class="vc-icon">🌍</span><h3>Tailored Solutions</h3><p>Specializing in serving the Sudanese and Arab communities in Canada, offering services that cater to unique cultural needs.</p></div></div></div>
+  <div id="ft-vision"></div>
+</div>
+
+<div id="pg-career" class="pg">
+  <div class="ph"><div class="bc-nav">Home <span>/</span> About <span>/</span> Career</div><h1>Join Our Team</h1><p>We're always looking for passionate individuals eager to contribute to the growth of the media industry.</p></div>
+  <div class="sec">
+    <div class="rv" style="max-width:700px;margin:0 auto;text-align:center">
+      <div class="chip">Join Our Team</div>
+      <h2 class="sec-h" style="margin-bottom:1rem">We Hire Talent Across All Disciplines</h2>
+      <p style="color:var(--muted);line-height:1.85;font-size:.93rem;margin-bottom:1rem">At Omdur Media, we believe that great work starts with great people. We're always on the lookout for passionate, creative, and driven individuals who are eager to make an impact in the world of media, design, journalism, and digital marketing.</p>
+      <p style="color:var(--muted);line-height:1.85;font-size:.93rem;margin-bottom:2.5rem">Whether you're a storyteller, a visual artist, a social media strategist, or a podcast producer — if you're passionate about empowering communities through media, we'd love to hear from you. We welcome talent from all backgrounds and levels of experience.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:3rem" class="rv d1">
+        <div class="vc"><span class="vc-icon">🎨</span><h3>Creative & Design</h3><p>Graphic designers, photographers, video editors, and brand strategists.</p></div>
+        <div class="vc"><span class="vc-icon">🎙️</span><h3>Media & Journalism</h3><p>Podcast producers, Arabic journalists, content writers, and reporters.</p></div>
+        <div class="vc"><span class="vc-icon">📊</span><h3>Digital & Marketing</h3><p>Social media managers, ad specialists, SEO experts, and analysts.</p></div>
+      </div>
+
+      <div style="background:var(--bg2);border:1.5px dashed var(--border);border-radius:16px;padding:2.5rem;margin-bottom:2rem">
+        <div style="font-size:2.5rem;margin-bottom:.8rem">📭</div>
+        <h3 style="font-family:var(--serif);font-size:1.6rem;margin-bottom:.6rem;color:var(--dark)">No Open Positions at This Time</h3>
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.75;max-width:480px;margin:0 auto">We currently have no active job listings. However, we're always interested in connecting with talented individuals. Feel free to reach out — we keep all applications on file for future opportunities.</p>
+      </div>
+      <button class="btn-primary" onclick="go('contact')">Send Us Your CV →</button>
+    </div>
+  </div>
+  <div id="ft-career"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BLOG
+══════════════════════════════════════ -->
+<div id="pg-blog" class="pg">
+  <div class="ph"><div class="bc-nav">Home <span>/</span> Blog</div><h1>All Posts</h1><p>Stay up-to-date with the latest trends, tips, and news in media and digital marketing.</p></div>
+  <div class="sec">
+    <div class="blog-grid rv" id="blog-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+  <div id="ft-blog"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BLOG POST DETAIL
+══════════════════════════════════════ -->
+<div id="pg-blogpost" class="pg">
+  <div class="post-wrap" id="post-content"></div>
+  <div id="ft-blogpost"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     NEWS PAGE (أم در نيوز)
+══════════════════════════════════════ -->
+<div id="pg-news" class="pg">
+  <div class="news-hero-sec">
+    <div style="position:relative;z-index:2">
+      <div class="nh-badge">📰 موقع سوداني-كندي · خدمة الجالية العربية</div>
+      <div class="nh-logo">أم در نيوز</div>
+      <p class="nh-tagline">أخبار الجالية السودانية والعربية في كندا · أخبار السودان · تورنتو وكندا · أخبار دولية</p>
+    </div>
+  </div>
+  <div class="news-tabs">
+    <button class="ntab on" onclick="setTab(this,'all')">كل الأخبار</button>
+    <button class="ntab" onclick="setTab(this,'sudan')">🇸🇩 السودان</button>
+    <button class="ntab" onclick="setTab(this,'canada')">🍁 كندا والجالية</button>
+    <button class="ntab" onclick="setTab(this,'world')">🌍 أخبار دولية</button>
+    <button class="ntab" onclick="setTab(this,'community')">👥 الجالية</button>
+    <button class="ntab" onclick="setTab(this,'sports')">⚽ رياضة</button>
+  </div>
+
+  <!-- ALL / default view -->
+  <div id="ntab-all" class="news-sec">
+    <div class="ng">
+      <div class="nf" onclick="openArt(0)">
+        <img class="nf-img" src="https://images.unsplash.com/photo-1569880153113-76161c291d8f?w=800&q=80" alt="Sudan army"/>
+        <div class="nf-body">
+          <span class="nf-cat">🇸🇩 السودان</span>
+          <h3>الجيش السوداني يُسقط مسيّرات في شمال كردفان وفرار آلاف نحو إثيوبيا</h3>
+          <p>أسقط الجيش السوداني عدداً من الطائرات المسيّرة في ولاية شمال كردفان، فيما فرّ نحو ألف مواطن سوداني إلى إثيوبيا جراء هجمات قوات الدعم السريع...</p>
+          <div class="nf-meta"><span>الجزيرة نت</span><span>مارس 2026</span></div>
+        </div>
+      </div>
+      <div class="ns-list">
+        <div class="ns-card" onclick="openArt(1)"><img class="ns-thumb" src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=200&q=70" alt=""/><div><div class="ns-cat">🍁 كندا والجالية</div><h4>فنان كندي من جذور سودانية يكتشف هويته بعد مأساة هزّت كندا</h4><span class="ns-date">مارس 2026 · سودان أخبار</span></div></div>
+        <div class="ns-card" onclick="openArt(2)"><img class="ns-thumb" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=200&q=70" alt=""/><div><div class="ns-cat">👥 الجالية</div><h4>مبادرات الجالية السودانية في تورنتو لدعم اللاجئين الجدد خلال رمضان</h4><span class="ns-date">مارس 2026 · أم در نيوز</span></div></div>
+        <div class="ns-card" onclick="openArt(3)"><img class="ns-thumb" src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=200&q=70" alt=""/><div><div class="ns-cat">⚽ رياضة</div><h4>الهلال السوداني يواجه الجيش الرواندي في نصف نهائي سيكافا</h4><span class="ns-date">مارس 2026 · سوداني نيوز</span></div></div>
+        <div class="ns-card" onclick="openArt(4)"><img class="ns-thumb" src="https://images.unsplash.com/photo-1541872705-1f73c6400ec9?w=200&q=70" alt=""/><div><div class="ns-cat">🌍 دولي</div><h4>ترامب يكشف ملامح خطة واشنطن لإنهاء الحرب في السودان</h4><span class="ns-date">مارس 2026 · الراكوبة</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUDAN tab -->
+  <div id="ntab-sudan" class="news-sec" style="display:none">
+    <div class="mn-grid">
+      <div class="mn-card" onclick="openArt(0)"><img class="mn-img" src="https://images.unsplash.com/photo-1569880153113-76161c291d8f?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>الجيش السوداني يُسقط مسيّرات في شمال كردفان وفرار آلاف نحو إثيوبيا</h4><p>تصعيد ملحوظ في وتيرة العمليات العسكرية ونزوح جماعي...</p><span class="mn-src">الجزيرة نت · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(5)"><img class="mn-img" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>نازحو دارفور يُطلقون نداءً عاجلاً وسط شُح الغذاء والدواء</h4><p>أطلق نازحون بمعسكر النخيل نداءً عاجلاً للمنظمات الإنسانية...</p><span class="mn-src">راديو دبنقا · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(8)"><img class="mn-img" src="https://images.unsplash.com/photo-1496150559954-e90e4e5fc83c?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>غرب السودان: ثلاث سنوات بلا اتصالات.. "ستارلينك" يعيد الأمل</h4><p>تحوّل الاتصال عبر الأقمار الاصطناعية إلى شريان حياة وحيد...</p><span class="mn-src">راديو دبنقا · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(10)"><img class="mn-img" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>مفاوضات لوقف إطلاق النار بوساطة أفريقية دولية</h4><p>تجري في عدة عواصم محادثات مكثفة للتوصل لاتفاق سلام...</p><span class="mn-src">السودان تريبيون · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(11)"><img class="mn-img" src="https://images.unsplash.com/photo-1578496480240-32d3e0c04525?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>أزمة صحية حادة في مستشفيات الخرطوم بسبب النزاع المسلح</h4><p>تعاني المستشفيات من نقص في الكوادر الطبية والأدوية واللوازم الأساسية...</p><span class="mn-src">أم در نيوز · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(12)"><img class="mn-img" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>سودانيون يعودون لإعادة إعمار مدنهم رغم استمرار الحرب</h4><p>تحدٍّ وعزيمة في مشاهد لمواطنين يعودون لإعمار بيوتهم المدمرة...</p><span class="mn-src">راديو دبنقا · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(13)"><img class="mn-img" src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>انهيار سعر الجنيه السوداني أمام الدولار في ظل الحرب</h4><p>يواصل الجنيه تراجعه الحاد في ظل غياب الاستقرار الاقتصادي...</p><span class="mn-src">سودان تريبيون · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(14)"><img class="mn-img" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>تقرير أممي: السودان يعيش أسوأ أزمة إنسانية في العالم</h4><p>وصف تقرير أممي حديث الأوضاع الإنسانية في السودان بالكارثية...</p><span class="mn-src">الجزيرة نت · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(15)"><img class="mn-img" src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>المعلمون السودانيون يواصلون التعليم تطوعاً رغم إغلاق المدارس</h4><p>مبادرات تطوعية لضمان استمرارية التعليم للأطفال في مناطق النزاع...</p><span class="mn-src">أم در نيوز · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(16)"><img class="mn-img" src="https://images.unsplash.com/photo-1527525443983-6e60c75fff46?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>أدباء سودانيون يوثّقون الحرب بالكلمة من المنفى</h4><p>كتّاب وشعراء سودانيون يوثّقون التجربة الإنسانية للحرب عبر الإبداع الأدبي...</p><span class="mn-src">سودان تريبيون · يناير 2026</span></div></div>
+    </div>
+  </div>
+
+  <!-- CANADA tab -->
+  <div id="ntab-canada" class="news-sec" style="display:none">
+    <div class="mn-grid">
+      <div class="mn-card" onclick="openArt(1)"><img class="mn-img" src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🍁 كندا والجالية</div><h4>فنان كندي من جذور سودانية يكتشف هويته بعد مأساة هزّت كندا</h4><p>رحلة مؤثرة في اكتشاف الهوية والانتماء بين البلدين...</p><span class="mn-src">سودان أخبار · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(6)"><img class="mn-img" src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🍁 كندا</div><h4>ارتفاع أعداد المهاجرين السودانيين في تورنتو ومطالب بتوسيع خدمات الدعم</h4><p>رصدت تقارير ارتفاعاً ملحوظاً في أعداد اللاجئين السودانيين...</p><span class="mn-src">أم در نيوز · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(17)"><img class="mn-img" src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🍁 كندا والجالية</div><h4>تورنتو تستضيف مهرجان الثقافة السودانية في دورته الثانية</h4><p>فعالية ثقافية كبرى تجمع أبناء الجالية السودانية لإحياء التراث...</p><span class="mn-src">أم در نيوز · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(18)"><img class="mn-img" src="https://images.unsplash.com/photo-1593113630400-ea4288922559?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🍁 كندا</div><h4>كندا تعلن تسهيل إجراءات لمّ شمل الأسر السودانية الفارّة من الحرب</h4><p>قرار حكومي يُسهّل إجراءات لمّ شمل عائلات النازحين السودانيين...</p><span class="mn-src">أم در نيوز · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(19)"><img class="mn-img" src="https://images.unsplash.com/photo-1526948531399-320e7e40f0ca?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🍁 كندا والجالية</div><h4>طلاب سودانيون في كندا يُطلقون حملة لدعم أطفال السودان تعليمياً</h4><p>مبادرة شبابية من داخل الجامعات الكندية لدعم التعليم في السودان...</p><span class="mn-src">أم در نيوز · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(20)"><img class="mn-img" src="https://images.unsplash.com/photo-1559523161-0fc0d8b38a7a?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🍁 كندا</div><h4>صيدلانية سودانية في أوتاوا تُكرَّم بجائزة التميز المهني الكندي</h4><p>قصة نجاح سودانية-كندية تُلهم الجيل الجديد من المهاجرين...</p><span class="mn-src">أم در نيوز · يناير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(21)"><img class="mn-img" src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🍁 كندا</div><h4>مسجد سوداني جديد في مسيساغا يفتح أبوابه لخدمة الجالية</h4><p>افتتاح مركز إسلامي-ثقافي جديد يُشكّل ملتقى للجالية السودانية...</p><span class="mn-src">أم در نيوز · يناير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(22)"><img class="mn-img" src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🍁 كندا والجالية</div><h4>محامون كنديون يُقدمون خدمات قانونية مجانية للاجئين السودانيين</h4><p>مبادرة قانونية تطوعية لمساعدة اللاجئين في التعامل مع الإجراءات القانونية...</p><span class="mn-src">أم در نيوز · يناير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(23)"><img class="mn-img" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🍁 كندا</div><h4>شابة سودانية تحصل على دكتوراه من جامعة تورنتو في الذكاء الاصطناعي</h4><p>إنجاز أكاديمي بارز لطالبة سودانية تُثبت حضور مجتمعها في المشهد العلمي...</p><span class="mn-src">أم در نيوز · ديسمبر 2025</span></div></div>
+      <div class="mn-card" onclick="openArt(24)"><img class="mn-img" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🍁 كندا</div><h4>لقاء موسيقي يجمع فنانين سودانيين وكنديين في مهرجان تورنتو</h4><p>تعاون فني يعكس الجسور الثقافية بين السودان وكندا على خشبة المسرح...</p><span class="mn-src">أم در نيوز · ديسمبر 2025</span></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD tab -->
+  <div id="ntab-world" class="news-sec" style="display:none">
+    <div class="mn-grid">
+      <div class="mn-card" onclick="openArt(4)"><img class="mn-img" src="https://images.unsplash.com/photo-1541872705-1f73c6400ec9?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🌍 دولي</div><h4>ترامب يكشف ملامح خطة واشنطن لإنهاء الحرب في السودان</h4><p>إدارة ترامب تعمل على خطة لإنهاء النزاع وضغوط دبلوماسية متصاعدة...</p><span class="mn-src">الراكوبة · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(7)"><img class="mn-img" src="https://images.unsplash.com/photo-1531266752426-aad472b7bbf4?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🌍 دولي</div><h4>حميتي يزور أوغندا ويتحدث عن احتمالات السلام في السودان</h4><p>تصريحات نادرة من قائد قوات الدعم السريع حول مسار السلام...</p><span class="mn-src">الجزيرة نت · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(25)"><img class="mn-img" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🌍 دولي</div><h4>الأمم المتحدة تُصعّد من مطالبها بالسماح بوصول المساعدات إلى السودان</h4><p>مطالب متصاعدة من مجلس الأمن الدولي لفتح ممرات إنسانية...</p><span class="mn-src">رويترز · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(26)"><img class="mn-img" src="https://images.unsplash.com/photo-1569880153113-76161c291d8f?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🌍 دولي</div><h4>الاتحاد الأوروبي يُعلن حزمة مساعدات إنسانية جديدة للسودان</h4><p>مئات الملايين من اليوروهات لدعم المتضررين من النزاع السوداني...</p><span class="mn-src">الجزيرة نت · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(27)"><img class="mn-img" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🌍 دولي</div><h4>مصر وإثيوبيا تتفقان على تنسيق جهود إغلاث اللاجئين السودانيين</h4><p>اتفاقية ثنائية لتعزيز التعاون في إدارة تدفق اللاجئين...</p><span class="mn-src">الأهرام · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(28)"><img class="mn-img" src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🌍 دولي</div><h4>منظمة هيومن رايتس ووتش تُصدر تقريراً عن انتهاكات في السودان</h4><p>تقرير مفصّل يوثّق انتهاكات جسيمة لحقوق الإنسان من قِبل الطرفين...</p><span class="mn-src">هيومن رايتس ووتش · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(29)"><img class="mn-img" src="https://images.unsplash.com/photo-1493612276216-ee3925520721?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🌍 دولي</div><h4>الصين تعرض الوساطة بين طرفي النزاع السوداني</h4><p>بكين تُبدي استعداداً للمساهمة في جهود السلام في السودان...</p><span class="mn-src">شينخوا · يناير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(30)"><img class="mn-img" src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🌍 دولي</div><h4>رياضيون سودانيون يشاركون في دورة الألعاب الأفريقية رغم الحرب</h4><p>بطولة وصمود إذ يرفع الرياضيون السودانيون علم بلادهم في الساحة الدولية...</p><span class="mn-src">أم در نيوز · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(31)"><img class="mn-img" src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🌍 دولي</div><h4>أكاديميون سودانيون في المهجر يُطلقون منصة تعليمية مجانية</h4><p>مبادرة رقمية عالمية لتوفير التعليم للطلاب السودانيين المتضررين من الحرب...</p><span class="mn-src">أم در نيوز · يناير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(32)"><img class="mn-img" src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🌍 دولي</div><h4>الخليج العربي يُقدّم مساهمات إنسانية لدعم المتضررين من الحرب</h4><p>دول خليجية عدة تُسارع لتقديم مساعدات إنسانية للسودان...</p><span class="mn-src">الجزيرة نت · يناير 2026</span></div></div>
+    </div>
+  </div>
+
+  <!-- COMMUNITY tab -->
+  <div id="ntab-community" class="news-sec" style="display:none">
+    <div class="mn-grid">
+      <div class="mn-card" onclick="openArt(2)"><img class="mn-img" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">👥 الجالية</div><h4>مبادرات الجالية السودانية في تورنتو لدعم اللاجئين الجدد خلال رمضان</h4><p>تنشط مجموعات الجالية في تنظيم مبادرات لدعم الوافدين الجدد...</p><span class="mn-src">أم در نيوز · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(9)"><img class="mn-img" src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">👥 الجالية</div><h4>الجالية السودانية في تورنتو تحتفل بذكرى الاستقلال السوداني</h4><p>احتشاد أبناء الجالية السودانية في تورنتو للاحتفال بالذكرى السنوية...</p><span class="mn-src">أم در نيوز · يناير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(33)"><img class="mn-img" src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">👥 الجالية</div><h4>ورشة عمل لدعم رواد الأعمال السودانيين الجدد في كندا</h4><p>برنامج تدريبي يُعدّ أبناء الجالية لدخول سوق العمل الكندي...</p><span class="mn-src">أم در نيوز · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(34)"><img class="mn-img" src="https://images.unsplash.com/photo-1543269664-7eef42226a21?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">👥 الجالية</div><h4>صحة النازحين النفسية: عيادة متنقلة تخدم الجالية السودانية</h4><p>مبادرة طبية لتقديم خدمات دعم الصحة النفسية للنازحين السودانيين...</p><span class="mn-src">أم در نيوز · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(35)"><img class="mn-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">👥 الجالية</div><h4>أطفال سودانيون يتفوقون في مدارس تورنتو رغم صعوبة الاندماج</h4><p>قصص نجاح ملهمة لأطفال سودانيين يُبهرون مدرسيهم في كندا...</p><span class="mn-src">أم در نيوز · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(36)"><img class="mn-img" src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">👥 الجالية</div><h4>مطبخ اجتماعي سوداني في تورنتو يُطعم مئات الأسر أسبوعياً</h4><p>مبادرة إنسانية يقودها أبناء الجالية لدعم الأسر الأكثر احتياجاً...</p><span class="mn-src">أم در نيوز · يناير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(37)"><img class="mn-img" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">👥 الجالية</div><h4>الشباب السوداني في كندا يُطلق بودكاست يروي قصص المهجر</h4><p>بودكاست عربي ينقل تجارب السودانيين في المهجر ويُلهم الجيل الجديد...</p><span class="mn-src">أم در نيوز · يناير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(38)"><img class="mn-img" src="https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">👥 الجالية</div><h4>فرقة موسيقية سودانية تُبهر جمهور مهرجان تورنتو متعدد الثقافات</h4><p>عروض موسيقية سودانية أصيلة تلتقي بالجمهور الكندي في أمسية استثنائية...</p><span class="mn-src">أم در نيوز · ديسمبر 2025</span></div></div>
+      <div class="mn-card" onclick="openArt(39)"><img class="mn-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">👥 الجالية</div><h4>أوّل دليل إرشادي عربي للنازحين السودانيين الجدد في كندا</h4><p>دليل شامل باللغة العربية يُرشد السودانيين الجدد لفهم الخدمات الكندية...</p><span class="mn-src">أم در نيوز · ديسمبر 2025</span></div></div>
+      <div class="mn-card" onclick="openArt(40)"><img class="mn-img" src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">👥 الجالية</div><h4>اجتماع تشاوري لقيادات الجالية السودانية لوضع خارطة طريق مشتركة</h4><p>قيادات مجتمعية سودانية تتحاور لتنسيق جهود خدمة الجالية في كندا...</p><span class="mn-src">أم در نيوز · نوفمبر 2025</span></div></div>
+    </div>
+  </div>
+
+  <!-- SPORTS tab (shows in all view too) -->
+  <div id="ntab-sports" class="news-sec" style="display:none">
+    <div class="mn-grid">
+      <div class="mn-card" onclick="openArt(3)"><img class="mn-img" src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">⚽ رياضة</div><h4>الهلال السوداني يواجه الجيش الرواندي في نصف نهائي سيكافا</h4><p>الهلال يدخل المباراة بمعنويات مرتفعة بعد أداء مميز في الأدوار السابقة...</p><span class="mn-src">سوداني نيوز · مارس 2026</span></div></div>
+    </div>
+  </div>
+
+  <!-- MORE NEWS (shown only in all tab) -->
+  <div class="more-news-sec" id="more-news-all">
+    <h2 style="font-family:var(--arabic);font-size:1.75rem;direction:rtl;margin-bottom:1.5rem">المزيد من الأخبار</h2>
+    <div class="mn-grid">
+      <div class="mn-card" onclick="openArt(5)"><img class="mn-img" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>نازحو دارفور يُطلقون نداءً عاجلاً للمنظمات الإنسانية وسط شُح الغذاء</h4><p>أطلق نازحون بمعسكر النخيل نداءً عاجلاً مطالبين بالتدخل الفوري...</p><span class="mn-src">راديو دبنقا · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(6)"><img class="mn-img" src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🍁 كندا</div><h4>ارتفاع أعداد المهاجرين السودانيين في تورنتو ومطالب بتوسيع خدمات الدعم</h4><p>رصدت تقارير كندية ارتفاعاً ملحوظاً في أعداد اللاجئين السودانيين...</p><span class="mn-src">أم در نيوز · مارس 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(7)"><img class="mn-img" src="https://images.unsplash.com/photo-1531266752426-aad472b7bbf4?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🌍 دولي</div><h4>حميتي يزور أوغندا ويتحدث عن احتمالات السلام في السودان</h4><p>زار قائد قوات الدعم السريع أوغندا وأدلى بتصريحات حول مسار السلام...</p><span class="mn-src">الجزيرة نت · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(8)"><img class="mn-img" src="https://images.unsplash.com/photo-1496150559954-e90e4e5fc83c?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>غرب السودان: ثلاث سنوات بلا اتصالات.. "ستارلينك" يعيد الأمل</h4><p>تحوّل الاتصال عبر الأقمار الاصطناعية إلى شريان حياة وحيد...</p><span class="mn-src">راديو دبنقا · فبراير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(9)"><img class="mn-img" src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">👥 الجالية</div><h4>الجالية السودانية في تورنتو تحتفل بذكرى الاستقلال السوداني</h4><p>احتشد أبناء الجالية السودانية في تورنتو للاحتفال بالذكرى السنوية...</p><span class="mn-src">أم در نيوز · يناير 2026</span></div></div>
+      <div class="mn-card" onclick="openArt(10)"><img class="mn-img" src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=80" alt=""/><div class="mn-body"><div class="mn-cat">🇸🇩 السودان</div><h4>مفاوضات لوقف إطلاق النار في السودان بوساطة أفريقية دولية</h4><p>تجري محادثات مكثفة برعاية أفريقية ودولية للتوصل لاتفاق...</p><span class="mn-src">السودان تريبيون · مارس 2026</span></div></div>
+    </div>
+  </div>
+
+  <div class="ca-badge"><svg class="ca-flag" width="70" height="46" viewBox="0 0 110 72"><rect width="110" height="72" fill="white" rx="3"/><rect width="27" height="72" fill="#D52B1E" rx="3"/><rect x="83" width="27" height="72" fill="#D52B1E" rx="3"/><g transform="translate(55,36) scale(1)"><path d="M0,-16 L2.5,-7 L11,-9 L7,-3 L14,0 L8,2 L10,10 L0,6 L-10,10 L-8,2 L-14,0 L-7,-3 L-11,-9 L-2.5,-7 Z" fill="#D52B1E"/><rect x="-2.5" y="6" width="5" height="10" fill="#D52B1E"/></g></svg><div class="ca-text">🍁 بفخر كندي — أم در ميديا · تورنتو 🍁</div></div>
+  <div id="ft-news"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ARTICLE PAGE
+══════════════════════════════════════ -->
+<div id="pg-article" class="pg">
+  <div class="art-wrap" id="art-content"></div>
+  <div id="ft-article"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CONTACT
+══════════════════════════════════════ -->
+<div id="pg-contact" class="pg">
+  <div class="ph"><div class="bc-nav">Home <span>/</span> Contact</div><h1>Contact Us</h1><p>Ready to take your business to the next level? Reach out today.</p></div>
+  <div class="sec"><div class="contact-grid rv"><div><div class="chip">Get In Touch</div><h2 class="sec-h">Let's Build<br/>Something Great</h2><p style="color:var(--muted);line-height:1.8;font-size:.91rem;margin-bottom:1.8rem">Whether you're looking to start a podcast, redesign your brand, or run an effective social media campaign — we're here to bring your vision to life.</p><a class="clink" href="tel:+14165222412"><div class="ci">📞</div><div><span class="ct-sm">PHONE</span><span class="ct-main">+1-416-522-2412</span></div></a><a class="clink" href="mailto:omdur4media@gmail.com"><div class="ci">✉️</div><div><span class="ct-sm">EMAIL</span><span class="ct-main">omdur4media@gmail.com</span></div></a><a class="clink"><div class="ci">📍</div><div><span class="ct-sm">LOCATION</span><span class="ct-main">Toronto, Ontario, Canada 🍁</span></div></a><div class="soc-row"><a class="soc" href="https://www.facebook.com/omdurmarketing" target="_blank">f</a><a class="soc" href="https://x.com/omdurmarketing" target="_blank">𝕏</a><a class="soc" href="https://www.youtube.com/@omdurmarketing" target="_blank">▶</a><a class="soc" href="https://www.instagram.com/omdurmarketing/" target="_blank">◉</a></div></div><div class="form rv d1"><div class="fr2"><div class="fg"><label>First Name</label><input type="text" placeholder="John"/></div><div class="fg"><label>Last Name</label><input type="text" placeholder="Doe"/></div></div><div class="fg"><label>Email</label><input type="email" placeholder="you@example.com"/></div><div class="fg"><label>Subject</label><input type="text" placeholder="How can we help?"/></div><div class="fg"><label>Message</label><textarea placeholder="Tell us about your project..."></textarea></div><button class="btn-primary" onclick="alert('Message sent! We\'ll get back to you soon 🎉')">Send Message</button></div></div></div>
+  <div id="ft-contact"></div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BOOK ONLINE
+══════════════════════════════════════ -->
+<div id="pg-book" class="pg">
+  <div class="ph"><div class="bc-nav">Home <span>/</span> Book Online</div><h1>Book Online</h1><p>Schedule a consultation or book our services directly.</p></div>
+  <div class="sec"><div class="book-grid rv"><div><div class="chip">How It Works</div><h2 class="sec-h">Book in 3 Easy Steps</h2><p style="color:var(--muted);line-height:1.8;font-size:.91rem;margin-bottom:1.5rem">Select your service, choose a time, and let's create something amazing together.</p><div class="steps"><div class="step"><div class="step-n">1</div><div class="step-t"><h4>Choose Your Service</h4><p>Select from podcast production, branding, social media, or news coverage.</p></div></div><div class="step"><div class="step-n">2</div><div class="step-t"><h4>Pick a Date & Time</h4><p>Choose a convenient time slot for your consultation or session.</p></div></div><div class="step"><div class="step-n">3</div><div class="step-t"><h4>Confirm & Create</h4><p>Our team will reach out to confirm and prepare everything for your session.</p></div></div></div><a class="clink" href="tel:+14165222412"><div class="ci">📞</div><div><span class="ct-sm">CALL US</span><span class="ct-main">+1-416-522-2412</span></div></a></div><div class="form rv d1" style="background:var(--bg2);padding:2rem;border-radius:14px;border:1px solid var(--border)"><h3 style="font-family:var(--serif);font-size:1.7rem;margin-bottom:1.4rem">Book Your Session</h3><div class="fr2"><div class="fg"><label>First Name</label><input type="text" placeholder="John"/></div><div class="fg"><label>Last Name</label><input type="text" placeholder="Doe"/></div></div><div class="fg"><label>Email</label><input type="email" placeholder="you@example.com"/></div><div class="fg"><label>Phone</label><input type="tel" placeholder="+1 (416) 000-0000"/></div><div class="fg"><label>Service</label><select><option>Select a service...</option><option>Podcast Production</option><option>News Website & Digital Media</option><option>Photography & Branding</option><option>Social Media Management</option><option>Magazine Design</option><option>Book Design</option><option>Car Wrap Design</option></select></div><div class="fg"><label>Preferred Date</label><input type="date"/></div><div class="fg"><label>Notes</label><textarea placeholder="Any details about your project..."></textarea></div><button class="btn-primary" onclick="alert('Booking confirmed! We\'ll be in touch shortly 🎉')">Confirm Booking</button></div></div></div>
+  <div id="ft-book"></div>
+</div>
+
+<!-- ══ FOOTER TEMPLATE ══ -->
+<template id="ft-tpl">
+<footer>
+  <div class="ft-brand">
+    <img src="https://static.wixstatic.com/media/46ca36_0aee10672485422597f7fdcb5af6b30c~mv2.png/v1/crop/x_0,y_26,w_4514,h_1462/fill/w_250,h_81,al_c,q_85,enc_avif/Document.png" alt="Omdur" style="height:32px;margin-bottom:.6rem;filter:brightness(0) invert(1)" onerror="this.style.display='none'"/>
+    <p>Toronto's premier media agency, empowering the Sudanese and Arab communities in Canada through creative excellence and authentic storytelling.</p>
+    <div class="soc-row" style="margin-top:1rem">
+      <a class="soc" href="https://www.facebook.com/omdurmarketing" target="_blank">f</a>
+      <a class="soc" href="https://x.com/omdurmarketing" target="_blank">𝕏</a>
+      <a class="soc" href="https://www.youtube.com/@omdurmarketing" target="_blank">▶</a>
+      <a class="soc" href="https://www.instagram.com/omdurmarketing/" target="_blank">◉</a>
+    </div>
+  </div>
+  <div class="ft-col">
+    <h4>Pages</h4>
+    <a onclick="go('home')">Home</a>
+    <a onclick="go('services')">Services</a>
+    <a onclick="go('projects')">Projects</a>
+    <a onclick="go('blog')">Blog</a>
+    <a onclick="go('news')">📰 أم در نيوز</a>
+  </div>
+  <div class="ft-col">
+    <h4>Company</h4>
+    <a onclick="go('about')">About Us</a>
+    <a onclick="go('vision')">Our Vision</a>
+    <a onclick="go('career')">Career</a>
+    <a onclick="go('contact')">Contact Us</a>
+    <a onclick="go('book')">Book Online</a>
+  </div>
+</footer>
+<div class="ft-bottom">
+  <span class="ft-copy">© 2025 by Shawgi Mustafa · Omdur Media · Toronto, Canada 🍁</span>
+  <span class="ft-copy">omdur4media@gmail.com · +1-416-522-2412</span>
+</div>
+</template>
+
+<script>
+/* ── FOOTER INJECT ── */
+['home','services','projects','about','vision','career','blog','blogpost','news','article','contact','book','svc-detail','project-detail'].forEach(id=>{
+  const el=document.getElementById('ft-'+id);
+  if(el){const t=document.getElementById('ft-tpl');el.appendChild(t.content.cloneNode(true))}
+});
+
+/* ── BLOG POSTS DATA ── */
+const blogPosts=[
+  {emoji:'🎨',bg:'#FEF3F2',cat:'BRANDING',date:'NOV 15, 2025',img:'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=900&q=80',
+   title:'How to Design an Effective Brand Identity for Your Startup',
+   excerpt:'When launching a startup, designing a strong and consistent brand identity is one of the first critical steps.',
+   body:`<p>When launching a startup, one of the first critical steps is designing a strong brand identity. Your brand identity encompasses the visual and non-visual elements that communicate who you are, what you stand for, and why customers should choose you.</p>
+<h2>What Is Brand Identity?</h2>
+<p>Brand identity is the collection of all elements that a company creates to portray the right image to its consumer. This includes your logo, color palette, typography, imagery, and even the tone of voice you use in communications.</p>
+<h2>Key Elements of a Strong Brand Identity</h2>
+<ul><li><strong>Logo:</strong> Your logo is the face of your brand. It should be simple, memorable, and versatile.</li><li><strong>Color Palette:</strong> Colors evoke emotions. Choose colors that align with your brand's personality and values.</li><li><strong>Typography:</strong> The fonts you use say a lot about your brand. Choose type that is readable and reflects your tone.</li><li><strong>Visual Style:</strong> Consistent photography, illustration, and graphic style create a cohesive feel.</li></ul>
+<h2>Why Consistency Matters</h2>
+<p>Research shows that consistent brand presentation across all platforms can increase revenue by up to 23%. When customers recognize your brand instantly, trust builds naturally over time.</p>
+<blockquote>"Your brand is the single most important investment you can make in your business." — Steve Forbes</blockquote>
+<p>At Omdur Media, we specialize in creating brand identities that resonate deeply with your target audience. Our approach combines market research, creative design, and strategic thinking to deliver a brand that truly represents you.</p>`,
+   tags:['Branding','Design','Startup','Identity']},
+
+  {emoji:'🌍',bg:'#F0FDF4',cat:'COMMUNITY',date:'NOV 15, 2025',img:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80',
+   title:'Engaging the Arab and Sudanese Communities in Canada Through Digital Media',
+   excerpt:'Digital solutions that work for this vibrant and diverse population across Canada.',
+   body:`<p>Canada is home to one of the most vibrant and diverse Sudanese and Arab communities in the world. With over 100,000 Sudanese Canadians spread across major cities like Toronto, Ottawa, and Calgary, digital media has become a vital lifeline for connection, culture, and community.</p>
+<h2>The Power of Bilingual Content</h2>
+<p>Creating content in both Arabic and English is no longer optional — it's essential. When communities can access information in their mother tongue, trust deepens, engagement rises, and real impact follows. Omdur Media's approach centers on authentic, culturally sensitive bilingual storytelling.</p>
+<h2>Platforms That Resonate</h2>
+<ul><li><strong>Facebook Groups:</strong> Still the dominant platform for Arab communities for community announcements and discussions.</li><li><strong>YouTube:</strong> Long-form Arabic content, interviews, and community stories perform exceptionally well.</li><li><strong>WhatsApp:</strong> The go-to for information sharing within tight-knit community groups.</li><li><strong>Instagram:</strong> Visual storytelling that celebrates culture, events, and achievements.</li></ul>
+<h2>Building Trust Through Authentic Storytelling</h2>
+<p>The most powerful digital content for diaspora communities tells real stories — of struggle, resilience, success, and cultural pride. Omdur News was born from exactly this need: to give the Sudanese and Arab community in Canada a trusted Arabic-language platform they can call their own.</p>`,
+   tags:['Community','Digital Media','Arabic','Canada']},
+
+  {emoji:'✏️',bg:'#F5F3FF',cat:'DESIGN',date:'NOV 15, 2025',img:'https://images.unsplash.com/photo-1541462608143-67571c6738dd?w=900&q=80',
+   title:'How to Design a Logo That Speaks to Your Brand\'s Core Values',
+   excerpt:'Your logo is the face of your business — it communicates your brand\'s values in an instant.',
+   body:`<p>A logo is often the first thing a potential customer sees, and it has mere seconds to make an impression. Great logo design balances simplicity, memorability, and meaning — all while working at any size and in any context.</p>
+<h2>The Anatomy of a Memorable Logo</h2>
+<p>Before diving into design, you must deeply understand your brand's values, audience, and competitive landscape. A logo designed in isolation rarely succeeds.</p>
+<ul><li><strong>Simplicity:</strong> The world's most iconic logos — Apple, Nike, Mercedes — are simple. Simplicity aids memorability.</li><li><strong>Scalability:</strong> Your logo must work on a business card and a billboard equally well.</li><li><strong>Versatility:</strong> It should look great in color, black and white, and on any background.</li><li><strong>Relevance:</strong> It should communicate something true about your brand.</li></ul>
+<h2>Color Psychology in Logo Design</h2>
+<p>Color is one of the most powerful tools in a designer's arsenal. Red conveys energy and passion (perfect for Omdur Media's bold identity). Blue builds trust. Green evokes growth. Gold suggests premium quality.</p>
+<h2>The Design Process at Omdur Media</h2>
+<p>We start every logo project with a discovery session, exploring your brand's story, values, and vision. We then present multiple concepts, refine based on feedback, and deliver complete brand files ready for any application.</p>`,
+   tags:['Logo Design','Branding','Creative','Design']},
+
+  {emoji:'🎧',bg:'#FFF7ED',cat:'PODCASTING',date:'NOV 15, 2025',img:'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=900&q=80',
+   title:'Podcasting for Impact: Why It\'s the Most Powerful Medium of Our Time',
+   excerpt:'Podcasting has emerged as one of the most influential forms of content creation in recent years.',
+   body:`<p>In a world overflowing with content, podcasting has emerged as one of the most intimate and impactful mediums available to creators, brands, and communities. The numbers tell a compelling story: over 500 million podcast listeners globally, with numbers growing year on year.</p>
+<h2>Why Podcasting Works</h2>
+<p>Unlike video or written content, podcasts accompany people through their day — during commutes, workouts, cooking, and even sleep. This creates a deeply personal relationship between host and listener that few other formats can match.</p>
+<ul><li><strong>Authenticity:</strong> The conversational format builds genuine connection.</li><li><strong>Accessibility:</strong> Anyone with a microphone and a story can start.</li><li><strong>Longevity:</strong> Episodes remain discoverable long after publication.</li><li><strong>Community:</strong> Loyal podcast audiences are among the most engaged of any media.</li></ul>
+<h2>Podcasting for the Arabic-Speaking Community</h2>
+<p>Arabic-language podcasting is one of the fastest-growing segments globally. For communities like the Sudanese diaspora in Canada, podcasts in Arabic offer a precious connection to culture, language, and shared experience that English-only media simply cannot provide.</p>
+<h2>Getting Started with Omdur Media</h2>
+<p>Our full-service podcast production includes consultation, scripting support, professional recording, editing, music, distribution, and growth strategy. We handle every step so you can focus on your message.</p>`,
+   tags:['Podcasting','Content','Media','Production']},
+
+  {emoji:'🔄',bg:'#FEF2F2',cat:'STRATEGY',date:'NOV 14, 2025',img:'https://images.unsplash.com/photo-1493612276216-ee3925520721?w=900&q=80',
+   title:'Rebranding: When, Why, and How to Refresh Your Business Identity',
+   excerpt:'Over time, businesses evolve. Here\'s when and why your business should consider rebranding.',
+   body:`<p>Rebranding is one of the most significant decisions a business can make. Done well, it can breathe new life into a company, attract new audiences, and reignite passion within the organization. Done poorly, it can confuse loyal customers and erode hard-won brand equity.</p>
+<h2>Signs You Need a Rebrand</h2>
+<ul><li>Your visual identity looks dated compared to competitors</li><li>Your business has evolved beyond your original brand promise</li><li>You're targeting a new market or audience segment</li><li>A merger, acquisition, or major strategic pivot has occurred</li><li>Your brand has suffered reputation damage</li></ul>
+<h2>What Rebranding Is (and Isn't)</h2>
+<p>Rebranding doesn't always mean starting from scratch. Often, the most successful rebrandings are evolutions rather than revolutions — preserving what works while modernizing what doesn't. A new logo alone isn't a rebrand; a true rebrand touches every customer touchpoint.</p>
+<h2>The Omdur Media Rebranding Process</h2>
+<p>We begin with an audit of your existing brand, competitor analysis, and stakeholder interviews. From this foundation, we build a brand strategy before a single design is created — ensuring the visual work is grounded in strategic insight.</p>`,
+   tags:['Rebranding','Strategy','Brand Identity','Marketing']},
+
+  {emoji:'📈',bg:'#EFF6FF',cat:'MARKETING',date:'NOV 14, 2025',img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80',
+   title:'5 Digital Marketing Strategies Every Startup Needs in 2025',
+   excerpt:'Having a robust digital marketing strategy is essential for success in today\'s competitive world.',
+   body:`<p>The digital marketing landscape has never been more dynamic — or more competitive. Startups that want to cut through the noise need a clear, multi-channel strategy that delivers results without burning through limited budgets.</p>
+<h2>1. Content Marketing That Genuinely Helps</h2>
+<p>The most effective content answers real questions your audience is already asking. Blog posts, videos, and podcasts that educate and entertain build trust and organic traffic over time. This guide you're reading right now is a perfect example.</p>
+<h2>2. Social Media with a Purpose</h2>
+<p>Don't be on every platform — be excellent on the platforms where your audience actually lives. For B2B, LinkedIn is essential. For visual brands, Instagram and TikTok. For community-driven brands, Facebook Groups remain powerful.</p>
+<h2>3. Email Marketing: The Channel You Own</h2>
+<p>With an average ROI of $42 for every $1 spent, email marketing remains the highest-performing digital channel. Build your list from day one and nurture it with genuine value.</p>
+<h2>4. Paid Advertising: Smart, Not Expensive</h2>
+<p>Meta Ads and Google Ads can be highly cost-effective when targeted precisely. Start with small budgets, test relentlessly, and scale what works.</p>
+<h2>5. Community Building</h2>
+<p>The most durable marketing asset you can build is a community around your brand. Whether it's a Facebook Group, Discord server, or regular events — belonging drives loyalty like nothing else.</p>`,
+   tags:['Marketing','Digital Strategy','Startup','Growth']},
+
+  {emoji:'📱',bg:'#F0FDF4',cat:'SOCIAL MEDIA',date:'NOV 14, 2025',img:'https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=900&q=80',
+   title:'The Power of Social Media: How to Grow Your Business in the Digital Age',
+   excerpt:'In today\'s digital-first world, social media is an essential tool for businesses of all sizes.',
+   body:`<p>Social media has fundamentally changed how businesses communicate with their customers, build brand awareness, and drive revenue. With over 4.9 billion social media users worldwide, the opportunity has never been greater — or the competition fiercer.</p>
+<h2>Choosing the Right Platforms</h2>
+<p>Success on social media begins with choosing the right platforms. Each platform has its own culture, demographics, and content preferences. Rather than spreading yourself thin across all platforms, focus your energy where your audience already spends their time.</p>
+<h2>Content That Converts</h2>
+<p>The most effective social media content follows a simple formula: it's either educational, entertaining, or emotionally resonant. Ideally, it's all three. Video content consistently outperforms static images across all platforms.</p>
+<h2>The Algorithm Is Your Friend</h2>
+<p>Understanding how platform algorithms work is essential. Consistency, engagement rate, and save/share behavior all signal to algorithms that your content is worth showing to more people.</p>
+<h2>Measuring What Matters</h2>
+<p>Don't get distracted by vanity metrics like follower count. Focus on engagement rate, click-through rate, and most importantly, conversions. These are the numbers that connect to real business outcomes.</p>`,
+   tags:['Social Media','Growth','Digital','Content']},
+
+  {emoji:'🏆',bg:'#FFF7ED',cat:'BRANDING',date:'NOV 14, 2025',img:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80',
+   title:'Building a Strong Brand Identity: Key Principles for Long-Term Success',
+   excerpt:'In today\'s competitive landscape, a strong brand identity is the foundation for standing out.',
+   body:`<p>In a marketplace crowded with options, your brand identity is often the deciding factor between a customer choosing you or a competitor. But what separates brands that stand the test of time from those that fade into obscurity?</p>
+<h2>Consistency Is Everything</h2>
+<p>The world's most recognizable brands are built on relentless consistency. Every touchpoint — from your website to your packaging to how your team answers the phone — should feel unmistakably like you.</p>
+<h2>Emotion Drives Decision</h2>
+<p>People make purchasing decisions emotionally and justify them rationally. Great brands understand this and engineer emotional responses through every aspect of their presentation. What feeling do you want your brand to evoke?</p>
+<h2>Authenticity Can't Be Faked</h2>
+<p>Modern consumers are remarkably good at detecting inauthenticity. Brands that stand for something real — that live their values rather than just stating them — earn the deepest loyalty.</p>
+<h2>Evolve Without Losing Yourself</h2>
+<p>The most enduring brands are those that evolve with the times while staying true to their core identity. Apple has changed dramatically over 40 years while remaining unmistakably Apple.</p>`,
+   tags:['Branding','Identity','Strategy','Success']},
+
+  {emoji:'🎙️',bg:'#F5F3FF',cat:'PODCASTING',date:'NOV 14, 2025',img:'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=900&q=80',
+   title:'How to Start Your Own Podcast: A Complete Beginner\'s Guide',
+   excerpt:'Podcasting has quickly become one of the most popular forms of content creation globally.',
+   body:`<p>Starting a podcast has never been more accessible. With a modest investment in equipment and the right guidance, anyone can share their voice, expertise, or story with a global audience. This guide walks you through everything you need to get started.</p>
+<h2>Step 1: Define Your Concept</h2>
+<p>Before buying a single piece of equipment, get crystal clear on your podcast's concept. Who is it for? What topics will you cover? What's your format — solo commentary, interviews, storytelling, debate? The clearest podcasts grow the fastest.</p>
+<h2>Step 2: Essential Equipment</h2>
+<ul><li><strong>Microphone:</strong> A USB condenser mic like the Blue Yeti or Audio-Technica AT2020 is perfect for beginners.</li><li><strong>Headphones:</strong> Closed-back headphones help you monitor your audio while recording.</li><li><strong>Recording Software:</strong> Audacity (free) or Adobe Audition work well for most podcasters.</li><li><strong>Quiet Space:</strong> More valuable than expensive equipment — find a quiet room.</li></ul>
+<h2>Step 3: Record and Edit</h2>
+<p>Record in a carpeted room to reduce echo. Speak close to the mic. Edit out long pauses, mistakes, and background noise. A well-edited 20-minute episode beats a rambling 60-minute one every time.</p>
+<h2>Step 4: Publish and Promote</h2>
+<p>Upload to a podcast hosting platform like Buzzsprout or Anchor. Submit to Spotify, Apple Podcasts, and Google Podcasts. Promote on social media and within communities relevant to your topic.</p>`,
+   tags:['Podcasting','Beginner Guide','Audio','Content Creation']},
+
+  // 7 NEW POSTS
+  {emoji:'🚗',bg:'#ECFDF5',cat:'PRINT & WRAP',date:'DEC 10, 2025',img:'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=900&q=80',
+   title:'Vehicle Wraps: The Mobile Billboard Strategy That Actually Works',
+   excerpt:'Car wraps are one of the most cost-effective forms of advertising available to small businesses today.',
+   body:`<p>In a world where digital advertising costs are rising and attention is fragmented, vehicle wraps offer something remarkable: a one-time investment that generates millions of impressions over the lifetime of the wrap.</p>
+<h2>The Numbers Behind Vehicle Wrap Advertising</h2>
+<p>A single vehicle wrap generates between 30,000 and 70,000 impressions daily in a busy urban market. At a typical wrap lifespan of 5 years, that's over 100 million impressions from a single investment — at a cost per impression that rivals or beats digital advertising.</p>
+<h2>What Makes a Great Vehicle Wrap Design?</h2>
+<ul><li><strong>High Contrast:</strong> Your design must be readable at speed and distance.</li><li><strong>Simple Message:</strong> You have 3 seconds of attention. One offer, one phone number, one URL.</li><li><strong>Brand Alignment:</strong> Your wrap should feel like an extension of your existing brand identity.</li><li><strong>Quality Materials:</strong> A great design on cheap vinyl is a wasted investment. Use 3M or Avery materials.</li></ul>
+<h2>Vehicle Wraps for the Sudanese and Arab Business Community</h2>
+<p>Many businesses in Toronto's Sudanese and Arab community have discovered vehicle wraps as an especially effective tool for reaching their community — Arabic text on vehicles becomes a powerful cultural signal of trust and belonging.</p>`,
+   tags:['Car Wrap','Advertising','Print','Branding']},
+
+  {emoji:'📖',bg:'#FFF1F2',cat:'PUBLISHING',date:'DEC 5, 2025',img:'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=900&q=80',
+   title:'The Art of Book Design: How Beautiful Books Get Read',
+   excerpt:'A beautifully designed book isn\'t just a pleasure to hold — it significantly increases the chances your content gets read.',
+   body:`<p>In the age of digital content, physical books have experienced a remarkable renaissance. But in a marketplace with millions of titles competing for attention, book design has never mattered more. A beautiful book commands attention, conveys credibility, and invites reading.</p>
+<h2>Cover Design: The Most Important 3 Seconds</h2>
+<p>The cover is your book's first and most critical marketing tool. Research shows that most book purchase decisions are made within 3 seconds of seeing a cover. A compelling cover needs a strong visual concept, readable typography at thumbnail size, and a clear genre signal.</p>
+<h2>Interior Layout and Typography</h2>
+<p>The interior of your book is where readers spend most of their time. Good interior design is invisible — it facilitates reading rather than interrupting it. Proper margins, leading (line spacing), font choice, and chapter heading design all contribute to a reading experience that feels effortless.</p>
+<h2>Publishing in Arabic: Special Considerations</h2>
+<p>Arabic book design requires deep expertise in right-to-left typography, Arabic calligraphy traditions, and the unique visual culture of Arab readership. At Omdur Media, we bring this expertise to every Arabic publishing project we undertake.</p>`,
+   tags:['Book Design','Publishing','Typography','Arabic']},
+
+  {emoji:'🎬',bg:'#EFF6FF',cat:'VIDEO & MEDIA',date:'DEC 1, 2025',img:'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=900&q=80',
+   title:'Video Content Strategy: How to Win in the Age of Short-Form Video',
+   excerpt:'Short-form video has taken over digital media. Here\'s how to make it work for your brand.',
+   body:`<p>The rise of TikTok, Instagram Reels, and YouTube Shorts has permanently changed how content is consumed and how brands must communicate. Short-form video is no longer optional — it's the dominant language of digital communication.</p>
+<h2>Why Short-Form Video Works So Well</h2>
+<p>The human brain processes video 60,000 times faster than text. Short-form video combines motion, sound, and visual storytelling in the most cognitively efficient package possible. It's no wonder it generates the highest engagement rates of any content format.</p>
+<h2>Content That Performs on Short-Form Platforms</h2>
+<ul><li><strong>Behind-the-scenes:</strong> People love seeing how things are made.</li><li><strong>Educational micro-content:</strong> One tip, one insight, one technique — delivered in 30 seconds.</li><li><strong>Testimonials:</strong> Real customers, real results, real emotion.</li><li><strong>Cultural content:</strong> For diaspora communities, content that celebrates shared culture consistently outperforms.</li></ul>
+<h2>Arabic Video Content</h2>
+<p>Arabic-language video content on platforms like YouTube and Facebook Reels has enormous untapped potential, especially for communities like the Sudanese and Arab diaspora in Canada who are hungry for content that reflects their experience.</p>`,
+   tags:['Video','Content Strategy','Social Media','Reels']},
+
+  {emoji:'🖨️',bg:'#FEF9C3',cat:'PRINT DESIGN',date:'NOV 28, 2025',img:'https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=900&q=80',
+   title:'Magazine Design in the Digital Age: Why Print Still Has Power',
+   excerpt:'Despite the rise of digital media, beautifully designed print magazines continue to captivate audiences.',
+   body:`<p>At a time when every content guru was predicting the death of print, something unexpected happened: premium print magazines thrived. While cheap, commodity print has declined, high-quality, design-forward publications have never been more valued.</p>
+<h2>What Print Offers That Digital Can't</h2>
+<p>A beautifully designed magazine engages multiple senses — the weight of quality paper, the texture of matte or gloss finishes, the rich color of offset printing. It commands complete attention in a way that a screen surrounded by notifications simply cannot.</p>
+<h2>The Community Magazine Opportunity</h2>
+<p>For diaspora communities like the Sudanese and Arab community in Canada, a high-quality community magazine represents something deeply meaningful: a tangible expression of community identity, pride, and permanence. It says "we are here, we matter, our stories deserve to be told beautifully."</p>
+<h2>The Omdur Media Magazine Design Process</h2>
+<p>We begin with editorial planning — working with you to map out the issue's content, themes, and visual direction. We then move through layout, photography direction, typography selection, and finally, production management — ensuring every page looks exactly as intended when it comes off the press.</p>`,
+   tags:['Magazine Design','Print','Editorial','Publishing']},
+
+  {emoji:'📊',bg:'#F0F9FF',cat:'ANALYTICS',date:'NOV 22, 2025',img:'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80',
+   title:'Understanding Your Analytics: The Metrics That Actually Matter for Growth',
+   excerpt:'Most businesses track the wrong numbers. Here\'s how to focus on the metrics that drive real growth.',
+   body:`<p>In the age of big data, it's easier than ever to track everything — and harder than ever to focus on what matters. Most businesses drown in vanity metrics while the numbers that actually predict growth go unmeasured.</p>
+<h2>The Metrics That Predict Growth</h2>
+<ul><li><strong>Customer Acquisition Cost (CAC):</strong> How much does it cost to acquire one customer across all channels?</li><li><strong>Customer Lifetime Value (LTV):</strong> How much revenue does an average customer generate over their relationship with you?</li><li><strong>LTV:CAC Ratio:</strong> The holy grail of business metrics. Anything above 3:1 is healthy; above 5:1 is excellent.</li><li><strong>Net Promoter Score (NPS):</strong> How likely are your customers to recommend you? This predicts organic growth.</li></ul>
+<h2>Social Media Metrics That Actually Matter</h2>
+<p>Stop obsessing over follower count. Instead, track engagement rate, click-through rate, conversion rate, and the ratio of saves/shares to likes. These metrics tell you whether your content is genuinely resonating.</p>
+<h2>Building a Measurement Culture</h2>
+<p>The most successful businesses we work with at Omdur Media share one trait: they measure consistently, analyze honestly, and act decisively on what the data tells them. They don't fall in love with strategies that aren't working.</p>`,
+   tags:['Analytics','Data','Marketing','Growth']},
+
+  {emoji:'🌐',bg:'#F5F3FF',cat:'WEB & DIGITAL',date:'NOV 18, 2025',img:'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=900&q=80',
+   title:'Building a Website That Actually Converts: Design Principles for 2025',
+   excerpt:'A beautiful website that doesn\'t convert is just an expensive digital brochure. Here\'s how to fix that.',
+   body:`<p>Every business needs a website, but most websites fail at the one job they're designed to do: convert visitors into customers, leads, or community members. Beautiful design is table stakes; what separates great websites is conversion architecture.</p>
+<h2>The First 5 Seconds</h2>
+<p>Research consistently shows that visitors form judgments about your website within 50 milliseconds. In the first 5 seconds, a visitor should understand: who you are, what you offer, who you serve, and what to do next.</p>
+<h2>Conversion-Centered Design Principles</h2>
+<ul><li><strong>One Clear Call to Action:</strong> Every page should have one primary action you want visitors to take.</li><li><strong>Social Proof:</strong> Testimonials, case studies, logos of clients, and review scores all reduce purchase anxiety.</li><li><strong>Speed:</strong> Every second of page load time reduces conversions by 7%. Speed is a design decision.</li><li><strong>Mobile-First:</strong> Over 60% of web traffic is mobile. Your mobile experience IS your website.</li></ul>
+<h2>Arabic Website Design</h2>
+<p>Building websites in Arabic requires understanding of right-to-left layouts, Arabic typography on screen, and the cultural expectations of Arabic-speaking users. This is a specialized skill that Omdur Media brings to every Arabic digital project.</p>`,
+   tags:['Web Design','Conversion','Digital','UX']},
+
+  {emoji:'🤝',bg:'#FFF7ED',cat:'COMMUNITY & MEDIA',date:'NOV 12, 2025',img:'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=900&q=80',
+   title:'Community-Driven Media: How Omdur Is Redefining Arabic News in Canada',
+   excerpt:'A media platform built by the community, for the community — the story behind أم در نيوز.',
+   body:`<p>When Omdur Media launched its Arabic news platform, it filled a gap that had existed for years: Canadian Sudanese and Arab communities finally had a trusted, professionally produced, Arabic-language news source that understood their unique position — deeply connected to their heritage while fully rooted in Canadian life.</p>
+<h2>The Gap in the Market</h2>
+<p>Arabic speakers in Canada had access to international Arabic media from the Middle East and North Africa, but very little that spoke to their specific experience as immigrants, citizens, and community members in Canada. National Canadian media rarely covers their stories with the depth or cultural sensitivity they deserve.</p>
+<h2>What Makes Community Media Different</h2>
+<p>Community media succeeds because it approaches its audience as a community to serve, not a demographic to exploit. Every editorial decision at أم در نيوز begins with a simple question: "Does this serve the community?"</p>
+<h2>The Role of Media in Diaspora Identity</h2>
+<p>For diaspora communities, media plays a unique role in maintaining cultural identity across generations. Children who grow up seeing their culture reflected in the media around them develop a healthier, more confident sense of who they are — proud of both their heritage and their Canadian identity.</p>
+<blockquote>"We're not just reporting news — we're telling the community's story back to itself." — Omdur Media Team</blockquote>`,
+   tags:['Community Media','Arabic News','Diaspora','Canada']},
+];
+
+/* ── RENDER BLOG GRID ── */
+function renderBlogGrid(){
+  const grid=document.getElementById('blog-grid');
+  if(!grid)return;
+  grid.innerHTML=blogPosts.map((p,i)=>`
+    <div class="bc" onclick="openBlogPost(${i})" style="cursor:pointer">
+      <div class="bc-thumb" style="background:${p.bg}">${p.emoji}</div>
+      <div class="bc-body">
+        <div class="bc-date">${p.date} · Shawgi Bakhit</div>
+        <h3>${p.title}</h3>
+        <p>${p.excerpt}</p>
+        <span class="bc-read">Read More →</span>
+      </div>
+    </div>
+  `).join('');
+}
+renderBlogGrid();
+
+/* ── OPEN BLOG POST ── */
+function openBlogPost(idx){
+  const p=blogPosts[idx];if(!p)return;
+  document.getElementById('post-content').innerHTML=`
+    <button class="post-back" onclick="go('blog')">← Back to Blog</button>
+    <span class="post-cat-badge">${p.cat}</span>
+    <h1>${p.title}</h1>
+    <div class="post-meta">
+      <span>📅 ${p.date}</span>
+      <span>✍️ Shawgi Bakhit</span>
+      <span>🏷️ ${p.tags[0]}</span>
+    </div>
+    <img class="post-hero-img" src="${p.img}" alt="${p.title}" onerror="this.style.display='none'"/>
+    <div class="post-body">${p.body}</div>
+    <div class="post-tags">${p.tags.map(t=>`<span class="ptag">#${t}</span>`).join('')}</div>
+    <div class="post-cta">
+      <h3>Ready to Work Together?</h3>
+      <p>Let Omdur Media bring your brand story to life with creative excellence.</p>
+      <button class="btn-primary" onclick="go('contact')">Get In Touch →</button>
+    </div>
+  `;
+  go('blogpost');
+}
+
+/* ── BLOG PREVIEW on homepage (update onclick) ── */
+document.querySelectorAll('#pg-home .bc-read').forEach((btn,i)=>{
+  btn.onclick=()=>openBlogPost(i);
+});
+
+/* ── MARQUEE: services + blog headlines ── */
+(function buildMarquee(){
+  const items=[
+    {label:'PODCAST PRODUCTION',type:'svc',idx:0},
+    {label:'DIGITAL BRANDING',type:'svc',idx:2},
+    {label:'📰 How to Design an Effective Brand Identity',type:'blog',idx:0},
+    {label:'SOCIAL MEDIA MANAGEMENT',type:'svc',idx:3},
+    {label:'📰 Podcasting for Impact: The Future of Content',type:'blog',idx:3},
+    {label:'MAGAZINE DESIGN',type:'svc',idx:4},
+    {label:'📰 5 Digital Marketing Strategies Every Startup Needs',type:'blog',idx:5},
+    {label:'CAR WRAP DESIGN',type:'svc',idx:5},
+    {label:'📰 Vehicle Wraps: The Mobile Billboard Strategy',type:'blog',idx:9},
+    {label:'NEWS COVERAGE',type:'svc',idx:1},
+    {label:'📰 Building a Strong Brand Identity',type:'blog',idx:7},
+    {label:'BOOK DESIGN',type:'page',pg:'projects'},
+    {label:'📰 Community-Driven Media: Redefining Arabic News',type:'blog',idx:15},
+  ];
+  const inner=document.getElementById('mq-inner');
+  if(!inner)return;
+  // double for infinite loop
+  [1,2].forEach(()=>{
+    const wrap=document.createElement('div');
+    wrap.className='mq-item';
+    items.forEach((it,i)=>{
+      const btn=document.createElement('button');
+      btn.className='mq-link';
+      btn.textContent=it.label;
+      btn.onclick=()=>{
+        if(it.type==='blog')openBlogPost(it.idx);
+        else if(it.type==='svc')openSvc(it.idx);
+        else go(it.pg);
+      };
+      wrap.appendChild(btn);
+      const sep=document.createElement('span');
+      sep.className='mq-sep';sep.textContent='✦';
+      wrap.appendChild(sep);
+    });
+    inner.appendChild(wrap);
+  });
+})();
+
+/* ── LANGUAGE ── */
+let lang='en';
+function setLang(l){
+  lang=l;
+  document.body.classList.toggle('ar',l==='ar');
+  document.getElementById('btn-en').classList.toggle('on',l==='en');
+  document.getElementById('btn-ar').classList.toggle('on',l==='ar');
+  document.querySelectorAll('[data-'+l+']').forEach(el=>{const v=el.getAttribute('data-'+l);if(v)el.textContent=v});
+  document.querySelectorAll('[data-'+l+'-h]').forEach(el=>{const v=el.getAttribute('data-'+l+'-h');if(v)el.innerHTML=v});
+}
+
+/* ── NAVIGATION ── */
+function go(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  const pg=document.getElementById('pg-'+id);
+  if(pg)pg.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('act'));
+  const map={home:'nl-home',services:'nl-services',projects:'nl-projects',about:'nl-about',vision:'nl-about',career:'nl-about',blog:'nl-blog',blogpost:'nl-blog',news:'nl-news',contact:'nl-contact'};
+  if(map[id]){const el=document.getElementById(map[id]);if(el)el.classList.add('act')}
+  setTimeout(revealCheck,100);
+}
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>30);
+  revealCheck();
+});
+
+/* ── REVEAL ── */
+function revealCheck(){
+  document.querySelectorAll('.rv').forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight+60)el.classList.add('in');
+  });
+}
+const revObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>revObs.observe(el));
+revealCheck();
+
+/* ── SLIDER ── */
+let si=0;
+const track=document.getElementById('sl-track');
+const dotsEl=document.getElementById('sl-dots');
+const cards=track?[...track.querySelectorAll('.sv-card')]:[];
+const vis=3;
+const maxI=Math.max(0,cards.length-vis);
+if(dotsEl)for(let i=0;i<=maxI;i++){const d=document.createElement('button');d.className='sd'+(i===0?' on':'');d.onclick=(idx=>()=>goSlide(idx))(i);dotsEl.appendChild(d)}
+function goSlide(idx){
+  si=Math.max(0,Math.min(idx,maxI));
+  if(!track||!cards[0])return;
+  const w=cards[0].offsetWidth+22;
+  track.style.transform=`translateX(-${si*w}px)`;
+  document.querySelectorAll('.sd').forEach((d,i)=>d.classList.toggle('on',i===si));
+}
+function slide(dir){goSlide(si+dir)}
+setInterval(()=>goSlide(si+1>maxI?0:si+1),4600);
+
+/* ── NEWS TABS ── */
+function setTab(btn,tab){
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  // hide all tab sections
+  ['all','sudan','canada','world','community','sports'].forEach(t=>{
+    const el=document.getElementById('ntab-'+t);
+    if(el)el.style.display='none';
+  });
+  const moreAll=document.getElementById('more-news-all');
+  if(moreAll)moreAll.style.display=tab==='all'?'':'none';
+  const el=document.getElementById('ntab-'+tab);
+  if(el)el.style.display='';
+}
+
+/* ── ARTICLES DATA ── */
+const arts=[
+  {cat:'🇸🇩 السودان',title:'الجيش السوداني يُسقط مسيّرات في شمال كردفان وفرار آلاف نحو إثيوبيا',img:'https://images.unsplash.com/photo-1569880153113-76161c291d8f?w=900&q=80',date:'مارس 2026',src:'الجزيرة نت',srcUrl:'https://www.aljazeera.net/',body:`<p>أسقط الجيش السوداني عدداً من الطائرات المسيّرة في ولاية شمال كردفان، في تصعيد ملحوظ لوتيرة العمليات العسكرية خلال الأسابيع الأخيرة.</p><p>وأفادت مصادر محلية بأن قوات الدعم السريع شنّت هجمات واسعة على منطقة الكرمك، ما أدى إلى نزوح نحو ألف مواطن سوداني باتجاه الأراضي الإثيوبية فراراً من أعمال العنف.</p><p>جددت الولايات المتحدة دعوتها إلى الطرفين بقبول وقف فوري لإطلاق النار، مؤكدةً استعدادها للوساطة. وأعرب المبعوث الأمريكي الخاص للسودان عن قلقه البالغ إزاء الوضع الإنساني المتردي في مناطق النزاع.</p><p>يأتي ذلك وسط تحذيرات المنظمات الإنسانية الدولية من كارثة إنسانية وشيكة، مطالبةً بفتح ممرات آمنة لإيصال المساعدات إلى المتضررين.</p>`},
+  {cat:'🍁 كندا والجالية',title:'قصة فنان كندي من جذور سودانية يكتشف هويته بعد مأساة هزّت كندا',img:'https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=900&q=80',date:'مارس 2026',src:'سودان أخبار',srcUrl:'#',body:`<p>في قصة مؤثرة تعكس تعقيدات الهوية والانتماء، يشارك فنان كندي شاب ذو جذور سودانية رحلته في اكتشاف هويته الحقيقية بعد أحداث هزّت مجتمعه في تورنتو.</p><p>يقول الفنان الذي ولد في كندا لأبوين سودانيين: "كبرت وأنا أشعر أنني لا أنتمي تماماً لأي مكان — لا للسودان ولا لكندا، لكن هذه المأساة جعلتني أدرك أنني أنتمي لكليهما."</p><p>قرر الفنان تحويل تجربته إلى عمل فني يجمع بين الموسيقى السودانية التقليدية والأساليب الحديثة، محاولاً بناء جسر ثقافي بين مجتمعي البلدين.</p>`},
+  {cat:'👥 الجالية',title:'مبادرات الجالية السودانية في تورنتو لدعم اللاجئين الجدد خلال رمضان',img:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&q=80',date:'مارس 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>تنشط مجموعات الجالية السودانية في تورنتو خلال شهر رمضان المبارك في تنظيم مبادرات متعددة لدعم اللاجئين السودانيين الجدد القادمين إلى المدينة.</p><p>تشمل المبادرات توفير وجبات الإفطار الجماعية، وتقديم خدمات الترجمة والتوجيه، وتوزيع المساعدات العينية على الأسر المحتاجة.</p><p>كما تقوم هذه المجموعات بمساعدة اللاجئين في إجراءات التسجيل في الخدمات الحكومية الكندية، والتعريف بحقوقهم وواجباتهم في مجتمعهم الجديد.</p>`},
+  {cat:'⚽ رياضة',title:'الهلال السوداني يواجه الجيش الرواندي في نصف نهائي سيكافا بدار السلام',img:'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=900&q=80',date:'مارس 2026',src:'سوداني نيوز',srcUrl:'#',body:`<p>يلتقي الهلال السوداني مع الجيش الرواندي في مباراة نصف نهائي بطولة سيكافا لأندية كرة القدم في استاد دار السلام.</p><p>يدخل الهلال المباراة بمعنويات مرتفعة بعد أدائه المميز في الأدوار السابقة، ويعتمد على نخبة لاعبيه لاقتناص بطاقة التأهل إلى النهائي.</p><p>يتابع آلاف المشجعين السودانيين في كندا هذه المباراة بشغف كبير عبر منصات البث المباشر.</p>`},
+  {cat:'🌍 دولي',title:'ترامب يكشف ملامح خطة واشنطن لإنهاء الحرب في السودان',img:'https://images.unsplash.com/photo-1541872705-1f73c6400ec9?w=900&q=80',date:'مارس 2026',src:'الراكوبة',srcUrl:'https://www.alrakoba.net/',body:`<p>أعلن الرئيس الأمريكي دونالد ترامب أن إدارته تعمل على خطة متكاملة لإنهاء الحرب في السودان، مؤكداً أن واشنطن لن تقف مكتوفة الأيدي أمام المأساة الإنسانية المتفاقمة.</p><p>تتضمن الخطة الأمريكية ضغوطاً دبلوماسية على الأطراف المتحاربة، وتفعيل عقوبات اقتصادية على المعرقلين لمسيرة السلام.</p><p>أجرى المبعوث الأمريكي الخاص للسودان محادثات مكثفة مع قادة أفارقة وعرب لحشد الدعم الإقليمي لأي اتفاق سلام محتمل.</p>`},
+  {cat:'🇸🇩 السودان',title:'نازحو دارفور يُطلقون نداءً عاجلاً وسط شُح الغذاء والدواء',img:'https://images.unsplash.com/photo-1593113598332-cd288d649433?w=900&q=80',date:'فبراير 2026',src:'راديو دبنقا',srcUrl:'https://www.dabangasudan.org/ar',body:`<p>أطلق نازحون بمعسكر النخيل بمنطقة خزان جديد في شرق دارفور نداءً عاجلاً للمنظمات الإنسانية، مطالبين بالتدخل الفوري لإنقاذهم من الأوضاع الكارثية.</p><p>يعاني المخيم من نقص حاد في الغذاء والمياه والرعاية الصحية، فيما يتزايد عدد القادمين يومياً من مناطق النزاع المشتعلة.</p>`},
+  {cat:'🍁 كندا',title:'ارتفاع أعداد المهاجرين السودانيين في تورنتو ومطالب بتوسيع خدمات الدعم',img:'https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=900&q=80',date:'مارس 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>رصدت تقارير حديثة ارتفاعاً ملحوظاً في أعداد اللاجئين السودانيين القادمين إلى تورنتو، في ظل استمرار الحرب وتدهور الأوضاع في السودان.</p><p>طالب ممثلو الجالية السودانية السلطاتِ الكندية بتوسيع خدمات الدعم المقدمة للوافدين الجدد، بما يشمل التعليم واللغة والإسكان وفرص العمل.</p>`},
+  {cat:'🌍 دولي',title:'حميتي يزور أوغندا ويتحدث عن احتمالات السلام في السودان',img:'https://images.unsplash.com/photo-1531266752426-aad472b7bbf4?w=900&q=80',date:'فبراير 2026',src:'الجزيرة نت',srcUrl:'https://www.aljazeera.net/',body:`<p>زار قائد قوات الدعم السريع السودانية محمد حمدان دقلو أوغندا، حيث أجرى محادثات مع المسؤولين الأوغنديين وتناول الأوضاع في السودان وآفاق السلام.</p><p>قال حميتي في تصريحات نادرة إن قواته ليست ضد السلام، لكنه أكد أنه لن يقبل أي اتفاق لا يضمن مصالح المكونات السودانية المختلفة.</p>`},
+  {cat:'🇸🇩 السودان',title:'غرب السودان: ثلاث سنوات بلا اتصالات.. "ستارلينك" يعيد الأمل',img:'https://images.unsplash.com/photo-1496150559954-e90e4e5fc83c?w=900&q=80',date:'فبراير 2026',src:'راديو دبنقا',srcUrl:'https://www.dabangasudan.org/ar',body:`<p>مع مرور ثلاث سنوات على بدء الصراع، تعيش مناطق واسعة في غرب السودان في عزلة تامة عن شبكات الاتصالات، مما جعل خدمة ستارلينك عبر الأقمار الاصطناعية شريان الحياة الوحيد.</p><p>يُشير التقرير إلى أن ارتفاع تكلفة الأجهزة والاشتراكات يجعل الخدمة بعيدة المنال عن معظم السكان، مما يستدعي تدخلاً من المنظمات الإنسانية.</p>`},
+  {cat:'👥 الجالية',title:'الجالية السودانية في تورنتو تحتفل بذكرى الاستقلال السوداني',img:'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=900&q=80',date:'يناير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>احتشد أبناء الجالية السودانية في تورنتو للاحتفال بالذكرى السنوية لاستقلال السودان، في فعالية جمعت أبناء المهجر من مختلف الأجيال والخلفيات.</p><p>تضمن الاحتفال عروضاً للفنون التقليدية السودانية وصلوات جماعية وكلمات من قيادات المجتمع.</p>`},
+  {cat:'🇸🇩 السودان',title:'مفاوضات لوقف إطلاق النار في السودان بوساطة أفريقية دولية',img:'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80',date:'مارس 2026',src:'السودان تريبيون',srcUrl:'https://sudantribune.com/',body:`<p>تجري في عدة عواصم أفريقية وعربية محادثات مكثفة برعاية مشتركة لإيجاد حل سياسي للأزمة السودانية المستمرة.</p><p>تشارك في هذه الجهود مصر وإثيوبيا وجنوب السودان وتشاد، إلى جانب الاتحاد الأفريقي والأمم المتحدة والقوى الغربية الكبرى.</p>`},
+  // arts 11–40: extended articles for tabs
+  {cat:'🇸🇩 السودان',title:'أزمة صحية حادة في مستشفيات الخرطوم بسبب النزاع المسلح',img:'https://images.unsplash.com/photo-1578496480240-32d3e0c04525?w=900&q=80',date:'مارس 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>تعاني مستشفيات الخرطوم من نقص حاد في الكوادر الطبية والأدوية واللوازم الأساسية، في ظل تواصل النزاع المسلح الذي اضطر كثيراً من الأطباء للنزوح.</p><p>أطلقت منظمة أطباء بلا حدود نداء عاجلاً للسماح بوصول الإمدادات الطبية إلى المستشفيات في مناطق النزاع.</p>`},
+  {cat:'🇸🇩 السودان',title:'سودانيون يعودون لإعادة إعمار مدنهم رغم استمرار الحرب',img:'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=900&q=80',date:'مارس 2026',src:'راديو دبنقا',srcUrl:'https://www.dabangasudan.org/ar',body:`<p>تحدٍّ وعزيمة في مشاهد لمواطنين سودانيين يعودون إلى قراهم ومدنهم ليبدأوا إعادة إعمار ما دمّرته الحرب، رغم استمرار حالة عدم الاستقرار الأمني.</p><p>قال أحد العائدين: "لن نترك أرض أجدادنا — نحن لم نختر الحرب لكننا نختار البقاء والإعمار."</p>`},
+  {cat:'🇸🇩 السودان',title:'انهيار سعر الجنيه السوداني أمام الدولار في ظل الحرب',img:'https://images.unsplash.com/photo-1551836022-4c4c79ecde51?w=900&q=80',date:'فبراير 2026',src:'سودان تريبيون',srcUrl:'https://sudantribune.com/',body:`<p>يواصل الجنيه السوداني تراجعه الحاد أمام الدولار الأمريكي، في ظل توقف كثير من القطاعات الاقتصادية وغياب الاستقرار السياسي والأمني.</p><p>يُثقل ارتفاع الأسعار كاهل المواطنين العاديين الذين يعانون أصلاً من تبعات النزاع المسلح والنزوح الجماعي.</p>`},
+  {cat:'🇸🇩 السودان',title:'تقرير أممي: السودان يعيش أسوأ أزمة إنسانية في العالم',img:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&q=80',date:'مارس 2026',src:'الجزيرة نت',srcUrl:'https://www.aljazeera.net/',body:`<p>وصف تقرير أممي حديث الأوضاع الإنسانية في السودان بالكارثية، مؤكداً أن السودان يمرّ بأسوأ أزمة إنسانية في العالم بعدد النازحين والمحتاجين للمساعدة.</p><p>طالب التقرير بتعبئة موارد إنسانية عالمية غير مسبوقة لمواجهة الأزمة قبل أن تتحول إلى مجاعة واسعة النطاق.</p>`},
+  {cat:'🇸🇩 السودان',title:'المعلمون السودانيون يواصلون التعليم تطوعاً رغم إغلاق المدارس',img:'https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?w=900&q=80',date:'فبراير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>في مشهد إنساني مؤثر، يواصل معلمون سودانيون تطوعيون تقديم الدروس للأطفال في المخيمات والمناطق المتضررة، رغم إغلاق المدارس الرسمية بسبب الحرب.</p><p>تُقدّر منظمات التعليم الدولية أن أكثر من 19 مليون طفل سوداني خارج مقاعد الدراسة جراء النزاع المسلح.</p>`},
+  {cat:'🇸🇩 السودان',title:'أدباء سودانيون يوثّقون الحرب بالكلمة من المنفى',img:'https://images.unsplash.com/photo-1527525443983-6e60c75fff46?w=900&q=80',date:'يناير 2026',src:'سودان تريبيون',srcUrl:'https://sudantribune.com/',body:`<p>كتّاب وشعراء سودانيون في المهجر يوثّقون التجربة الإنسانية للحرب عبر الإبداع الأدبي، مُحوّلين المعاناة إلى ذاكرة جماعية تُقاوم النسيان.</p><p>صدرت خلال الأشهر الأخيرة روايات وديوان شعرية لأدباء سودانيين تصف الحرب من منظور شخصي ومؤثر، لقيت صدىً واسعاً في أوساط الجالية.</p>`},
+  {cat:'🍁 كندا والجالية',title:'تورنتو تستضيف مهرجان الثقافة السودانية في دورته الثانية',img:'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=900&q=80',date:'مارس 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>تستضيف مدينة تورنتو النسخة الثانية من مهرجان الثقافة السودانية، في فعالية تجمع أبناء الجالية السودانية لإحياء التراث وتعريف الكنديين بالثقافة السودانية الغنية.</p><p>يتضمن المهرجان عروضاً موسيقية وفنية، ومعرضاً للأزياء التقليدية، ومهرجاناً للطعام السوداني الأصيل.</p>`},
+  {cat:'🍁 كندا',title:'كندا تعلن تسهيل إجراءات لمّ شمل الأسر السودانية الفارّة من الحرب',img:'https://images.unsplash.com/photo-1593113630400-ea4288922559?w=900&q=80',date:'فبراير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>أعلنت الحكومة الكندية عن حزمة تسهيلات لإجراءات لمّ شمل عائلات النازحين السودانيين، في خطوة رحّب بها أبناء الجالية السودانية في كندا بشكل واسع.</p><p>تشمل التسهيلات تسريع معالجة طلبات اللمّ العائلي وخفض الرسوم المترتبة عليها وتوفير مساعدة قانونية مجانية للمتقدمين.</p>`},
+  {cat:'🍁 كندا والجالية',title:'طلاب سودانيون في كندا يُطلقون حملة لدعم أطفال السودان تعليمياً',img:'https://images.unsplash.com/photo-1526948531399-320e7e40f0ca?w=900&q=80',date:'فبراير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>أطلق طلاب سودانيون في عدد من الجامعات الكندية حملة "قلم وكتاب" لجمع التبرعات لدعم التعليم في مناطق النزاع السودانية.</p><p>نجحت الحملة خلال أسابيع في جمع أكثر من 50,000 دولار كندي، وجرى توظيفها في تمويل فصول دراسية متنقلة في معسكرات النازحين.</p>`},
+  {cat:'🍁 كندا',title:'صيدلانية سودانية في أوتاوا تُكرَّم بجائزة التميز المهني الكندي',img:'https://images.unsplash.com/photo-1559523161-0fc0d8b38a7a?w=900&q=80',date:'يناير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>حصلت الصيدلانية السودانية-الكندية الدكتورة نجاة أحمد على جائزة التميز المهني الكندي في مجال الرعاية الصحية، وذلك تقديراً لمساهماتها في تطوير خدمات الصحة المجتمعية في أوتاوا.</p><p>قالت الدكتورة نجاة: "هذه الجائزة ليست لي وحدي — بل هي لكل امرأة سودانية تُثبت كل يوم أن الكفاءة لا حدود لها."</p>`},
+  {cat:'🍁 كندا',title:'مسجد سوداني جديد في مسيساغا يفتح أبوابه لخدمة الجالية',img:'https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=900&q=80',date:'يناير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>افتُتح مركز إسلامي-ثقافي جديد في مدينة مسيساغا، مُشكّلاً ملتقىً للجالية السودانية يوفر خدمات دينية وثقافية وتعليمية.</p><p>يتسع المركز لأكثر من 500 مصلٍّ ويضم قاعات للأنشطة المجتمعية ومركزاً للغة العربية وبرامج لتعليم القرآن الكريم للأطفال.</p>`},
+  {cat:'🍁 كندا والجالية',title:'محامون كنديون يُقدمون خدمات قانونية مجانية للاجئين السودانيين',img:'https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=900&q=80',date:'يناير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>أطلقت مجموعة من المحامين الكنديين مبادرة تطوعية لتقديم خدمات قانونية مجانية باللغة العربية للاجئين السودانيين، تشمل مساعدتهم في طلبات اللجوء وإجراءات الإقامة الدائمة.</p><p>تُغطي المبادرة مدن تورنتو وأوتاوا ومونتريال، مع خدمات عن بُعد لمن يقطنون في مدن أصغر.</p>`},
+  {cat:'🍁 كندا',title:'شابة سودانية تحصل على دكتوراه من جامعة تورنتو في الذكاء الاصطناعي',img:'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=900&q=80',date:'ديسمبر 2025',src:'أم در نيوز',srcUrl:'#',body:`<p>تحتفل الجالية السودانية في كندا بالإنجاز الأكاديمي الرفيع للباحثة نور محمد عبد الله التي نالت درجة الدكتوراه من جامعة تورنتو في تخصص الذكاء الاصطناعي وتطبيقاته في الرعاية الصحية.</p><p>تعمل الدكتورة نور حالياً على مشروع بحثي لتطوير نماذج ذكاء اصطناعي تُساعد في التشخيص المبكر للأمراض في المناطق النائية، بما فيها مناطق في السودان.</p>`},
+  {cat:'🍁 كندا',title:'لقاء موسيقي يجمع فنانين سودانيين وكنديين في مهرجان تورنتو',img:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900&q=80',date:'ديسمبر 2025',src:'أم در نيوز',srcUrl:'#',body:`<p>شهد مهرجان تورنتو متعدد الثقافات لقاءً موسيقياً استثنائياً جمع فنانين سودانيين وكنديين على خشبة مسرح واحدة، في تعاون فني يعكس الجسور الثقافية بين البلدين.</p><p>دمج العرض الموسيقي إيقاعات الطمبور السودانية التقليدية مع آلات موسيقية كندية معاصرة، مُنتجاً تجربة صوتية فريدة أبهرت الجمهور.</p>`},
+  {cat:'🌍 دولي',title:'الأمم المتحدة تُصعّد مطالبها بالسماح بوصول المساعدات إلى السودان',img:'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=900&q=80',date:'مارس 2026',src:'رويترز',srcUrl:'#',body:`<p>شدّد مجلس الأمن الدولي في بيان طارئ على ضرورة السماح بوصول المساعدات الإنسانية دون عوائق إلى جميع مناطق السودان، مُحذراً من تداعيات وخيمة في حال الاستمرار في عرقلة الإغاثة.</p><p>طالب المبعوث الأممي لشؤون السودان أطراف النزاع بفتح ممرات آمنة فوراً، مؤكداً أن ملايين المدنيين على شفا مجاعة.</p>`},
+  {cat:'🌍 دولي',title:'الاتحاد الأوروبي يُعلن حزمة مساعدات إنسانية جديدة للسودان',img:'https://images.unsplash.com/photo-1569880153113-76161c291d8f?w=900&q=80',date:'مارس 2026',src:'الجزيرة نت',srcUrl:'https://www.aljazeera.net/',body:`<p>أعلن الاتحاد الأوروبي عن تخصيص 200 مليون يورو إضافية كمساعدات إنسانية للسودان، في إطار الاستجابة الدولية المتصاعدة للأزمة الإنسانية المتفاقمة.</p><p>ستوجَّه هذه المساعدات لتوفير الغذاء والمياه والرعاية الصحية للنازحين في معسكرات الإيواء، عبر شركاء تنفيذيين من منظمات الأمم المتحدة والمنظمات الدولية غير الحكومية.</p>`},
+  {cat:'🌍 دولي',title:'مصر وإثيوبيا تتفقان على تنسيق جهود إغاثة اللاجئين السودانيين',img:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&q=80',date:'فبراير 2026',src:'الأهرام',srcUrl:'#',body:`<p>توصّلت القاهرة وأديس أبابا إلى اتفاقية تعاون ثنائي لتنسيق جهودهما في إدارة تدفق اللاجئين السودانيين عبر الحدود المشتركة، وتوفير احتياجاتهم الأساسية.</p><p>تتضمن الاتفاقية إنشاء مراكز استقبال مشتركة على الحدود ومنظومة لتبادل المعلومات بين الجهات المعنية في البلدين.</p>`},
+  {cat:'🌍 دولي',title:'منظمة هيومن رايتس ووتش تُصدر تقريراً عن انتهاكات في السودان',img:'https://images.unsplash.com/photo-1551836022-4c4c79ecde51?w=900&q=80',date:'فبراير 2026',src:'هيومن رايتس ووتش',srcUrl:'#',body:`<p>أصدرت منظمة هيومن رايتس ووتش تقريراً مفصّلاً يوثّق انتهاكات جسيمة لحقوق الإنسان من قِبل طرفي النزاع السوداني، مطالبةً بمحاسبة المسؤولين عنها.</p><p>وثّق التقرير حالات استهداف للمدنيين والبنية التحتية المدنية، وطالب بفتح تحقيق دولي مستقل في هذه الانتهاكات.</p>`},
+  {cat:'🌍 دولي',title:'الصين تعرض الوساطة بين طرفي النزاع السوداني',img:'https://images.unsplash.com/photo-1493612276216-ee3925520721?w=900&q=80',date:'يناير 2026',src:'شينخوا',srcUrl:'#',body:`<p>أبدت الصين استعداداً رسمياً للمساهمة في جهود السلام في السودان، مُعرِبةً عن قلقها البالغ إزاء تدهور الأوضاع الإنسانية وتأثيرها على المنطقة بأسرها.</p><p>يُعدّ هذا الموقف الصيني تحولاً ملحوظاً إذ كانت بكين تتبع سياسة عدم التدخل التقليدية في شؤون إفريقيا الداخلية.</p>`},
+  {cat:'🌍 دولي',title:'رياضيون سودانيون يشاركون في دورة الألعاب الأفريقية رغم الحرب',img:'https://images.unsplash.com/photo-1517649763962-0c623066013b?w=900&q=80',date:'فبراير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>رفع الرياضيون السودانيون علم بلادهم في دورة الألعاب الأفريقية، في مشهد رمزي يُجسّد الصمود والإصرار وسط الظروف الاستثنائية التي تمر بها البلاد.</p><p>قال أحد الرياضيين المشاركين: "نُمثّل السودان بكل فخر، ونُريد أن نُقول للعالم إن روح الشعب السوداني لا تُكسر."</p>`},
+  {cat:'🌍 دولي',title:'أكاديميون سودانيون في المهجر يُطلقون منصة تعليمية مجانية',img:'https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=900&q=80',date:'يناير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>أطلق أكاديميون سودانيون في الشتات منصة "سودان إيدوكيت" الرقمية المجانية التي تُقدّم محتوىً تعليمياً باللغة العربية للطلاب السودانيين المتضررين من الحرب.</p><p>تضم المنصة حتى الآن أكثر من 300 محاضرة في مختلف المواد الدراسية، وحققت أكثر من 50,000 مشاهدة خلال أشهرها الأولى.</p>`},
+  {cat:'🌍 دولي',title:'الخليج العربي يُقدّم مساهمات إنسانية لدعم المتضررين من الحرب',img:'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&q=80',date:'يناير 2026',src:'الجزيرة نت',srcUrl:'https://www.aljazeera.net/',body:`<p>سارعت دول خليجية عدة إلى تقديم مساهمات إنسانية للسودان، تشمل إرسال طائرات محملة بالإمدادات الطبية والغذائية إلى المناطق الأقل تضرراً لإعادة توزيعها على المحتاجين.</p><p>تجاوزت قيمة المساهمات الخليجية خلال الأشهر الأخيرة 300 مليون دولار، مما يجعلها من أكبر المانحين الإقليميين للأزمة السودانية.</p>`},
+  // community extras
+  {cat:'👥 الجالية',title:'ورشة عمل لدعم رواد الأعمال السودانيين الجدد في كندا',img:'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=900&q=80',date:'مارس 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>نظّمت منظمة "سودانيون كندا للأعمال" ورشة عمل شاملة تستهدف السودانيين الجدد الراغبين في إنشاء مشاريع تجارية في كندا، شملت جلسات في التمويل والتسجيل القانوني والتسويق.</p><p>حضر الورشة أكثر من 80 مشارك من مختلف المدن الكندية، وأكد منظموها عزمهم تكرار الفعالية كل ثلاثة أشهر.</p>`},
+  {cat:'👥 الجالية',title:'صحة النازحين النفسية: عيادة متنقلة تخدم الجالية السودانية',img:'https://images.unsplash.com/photo-1543269664-7eef42226a21?w=900&q=80',date:'فبراير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>أطلقت مجموعة من الأطباء النفسيين والمتخصصين في الصحة النفسية من الجالية السودانية مبادرة عيادة متنقلة تُقدّم خدمات دعم الصحة النفسية للنازحين السودانيين باللغة العربية.</p><p>تزور العيادة المتنقلة دور الرعاية ومراكز استقبال اللاجئين مرة أسبوعياً، وتُقدّم جلسات جماعية وفردية.</p>`},
+  {cat:'👥 الجالية',title:'أطفال سودانيون يتفوقون في مدارس تورنتو رغم صعوبة الاندماج',img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=80',date:'فبراير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>تفوّق عدد من الطلاب السودانيين الذين وصلوا إلى كندا في السنتين الأخيرتين في نتائجهم الدراسية، مُثبِتين إصرارهم على النجاح رغم تحديات اللغة وصعوبة الاندماج.</p><p>يقول أحد المعلمين: "هؤلاء الأطفال يحملون ثقل تجارب أكبر من أعمارهم، لكن همتهم وطموحهم يُبهراننا كل يوم."</p>`},
+  {cat:'👥 الجالية',title:'مطبخ اجتماعي سوداني في تورنتو يُطعم مئات الأسر أسبوعياً',img:'https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=900&q=80',date:'يناير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>تقود مجموعة من السيدات السودانيات مبادرة "مطبخ الرحمة" في تورنتو، التي تُعدّ وجبات منزلية سودانية أصيلة وتُوزّعها أسبوعياً على الأسر المحتاجة في مجتمع الجالية.</p><p>تخدم المبادرة حالياً أكثر من 200 أسرة أسبوعياً، وتحولت إلى مساحة للتواصل الاجتماعي والدعم المعنوي لأفراد الجالية.</p>`},
+  {cat:'👥 الجالية',title:'الشباب السوداني في كندا يُطلق بودكاست يروي قصص المهجر',img:'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80',date:'يناير 2026',src:'أم در نيوز',srcUrl:'#',body:`<p>أطلق شباب سودانيون كنديون بودكاست "بين بلدين" الذي يستضيف حلقات أسبوعية يتحدث فيها أفراد من الجالية عن تجارب المهجر وتحديات بناء الهوية الثنائية.</p><p>لاقى البودكاست نجاحاً لافتاً منذ انطلاقته، متجاوزاً 30,000 استماع خلال أشهره الثلاثة الأولى.</p>`},
+  {cat:'👥 الجالية',title:'فرقة موسيقية سودانية تُبهر جمهور مهرجان تورنتو متعدد الثقافات',img:'https://images.unsplash.com/photo-1519340241574-2cec6aef0c01?w=900&q=80',date:'ديسمبر 2025',src:'أم در نيوز',srcUrl:'#',body:`<p>حصدت فرقة "أصيل" الموسيقية السودانية تصفيقاً حاراً من جمهور مهرجان تورنتو متعدد الثقافات، بعد عرض استثنائي دمج الموسيقى السودانية التقليدية بإيقاعات معاصرة.</p><p>قال عزف الفرقة رسالة واضحة: أن السودان وإن كان يئن تحت وطأة الحرب، فإن روحه الثقافية لا تعرف الهزيمة.</p>`},
+  {cat:'👥 الجالية',title:'أوّل دليل إرشادي عربي للنازحين السودانيين الجدد في كندا',img:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80',date:'ديسمبر 2025',src:'أم در نيوز',srcUrl:'#',body:`<p>أصدرت منظمة "نحن هنا" دليلاً إرشادياً شاملاً باللغة العربية للسودانيين الجدد القادمين إلى كندا، يشمل معلومات عملية عن السكن والصحة والتعليم والعمل والقانون.</p><p>يتوفر الدليل مجاناً بصيغتَي PDF مطبوع ورقمي، وقد وُزّع حتى الآن على أكثر من 5000 أسرة في جميع أنحاء كندا.</p>`},
+  {cat:'👥 الجالية',title:'اجتماع تشاوري لقيادات الجالية السودانية لوضع خارطة طريق مشتركة',img:'https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=900&q=80',date:'نوفمبر 2025',src:'أم در نيوز',srcUrl:'#',body:`<p>التقت قيادات مجتمعية سودانية من مختلف المدن الكندية في تورنتو لتنسيق جهودهم وخلق رؤية مشتركة لمستقبل الجالية السودانية في كندا.</p><p>خرج الاجتماع بإعلان "الميثاق التشاوري" الذي يُرسّخ مبادئ التعاون والتضامن والتمثيل المتوازن لمختلف مكونات الجالية السودانية.</p>`},
+];
+
+function openArt(idx){
+  const a=arts[idx];if(!a)return;
+  document.getElementById('art-content').innerHTML=`
+    <button class="art-back" onclick="go('news')">← العودة إلى الأخبار</button>
+    <span class="art-cat">${a.cat}</span>
+    <h1 style="margin-top:.7rem">${a.title}</h1>
+    <div class="art-meta"><span>${a.date}</span><span>المصدر: <a href="${a.srcUrl}" target="_blank" style="color:var(--red)">${a.src}</a></span></div>
+    <img class="art-img" src="${a.img}" alt="${a.title}" onerror="this.style.display='none'"/>
+    <div class="art-body">${a.body}</div>
+    <div class="art-source">📌 المصدر: <a href="${a.srcUrl}" target="_blank">${a.src}</a> — تُترجم الأخبار وتُنشر بالعربية لخدمة أبناء الجالية السودانية والعربية في كندا.</div>
+  `;
+  go('article');
+}
+
+/* ── PROJECTS DATA ── */
+const projects=[
+  {cat:'EDITORIAL DESIGN',title:'Magazine Design',img:'https://static.wixstatic.com/media/46ca36_48f9ec8f362b4587bda74ae30b65f965~mv2.jpg/v1/crop/x_0,y_132,w_2850,h_3310/fill/w_1200,h_700,al_c,q_80,enc_avif/Travlyn%20%20cover_design.jpg',
+   desc:'Custom layouts, bold typography, and cohesive branding from cover concept to final print-ready files. Every magazine we design tells a story — visually and editorially.',
+   detail:'Our magazine design service takes your content from raw manuscript to a publication-ready masterpiece. We handle everything: concept development, grid systems, typography selection, image sourcing, photography art direction, and final pre-press production. The result is a magazine your readers will treasure.',
+   imgs:['https://static.wixstatic.com/media/46ca36_48f9ec8f362b4587bda74ae30b65f965~mv2.jpg/v1/crop/x_0,y_132,w_2850,h_3310/fill/w_700,h_500,al_c,q_80,enc_avif/Travlyn%20%20cover_design.jpg','https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=700&q=80']},
+  {cat:'PRINT DESIGN',title:'Custom Postcards',img:'https://static.wixstatic.com/media/46ca36_af32d8c2fc58428e9c882e74a202c7d0~mv2.jpg/v1/fill/w_1200,h_700,al_c,q_80,enc_avif/postcard%20Front.jpg',
+   desc:'Striking visuals and smart copy that grab attention in any mailbox. Our postcards are designed to stop the scroll — even in physical form.',
+   detail:'Print marketing is not dead — it\'s thriving. Our custom postcard designs combine compelling visual hierarchy, powerful copywriting, and premium print specifications to create physical touchpoints your customers will actually keep. We deliver print-ready files optimized for any print vendor.',
+   imgs:['https://static.wixstatic.com/media/46ca36_af32d8c2fc58428e9c882e74a202c7d0~mv2.jpg/v1/fill/w_700,h_500,al_c,q_80,enc_avif/postcard%20Front.jpg','https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=700&q=80']},
+  {cat:'3D MOCKUPS',title:'Realistic Mockups',img:'https://static.wixstatic.com/media/46ca36_99f613aca579421083a0b43fbd39aeff~mv2.jpg/v1/fill/w_1200,h_700,al_c,q_80,enc_avif/Flat%20design%20copy.jpg',
+   desc:'Hyper-realistic 3D mockups perfect for pitches, e-commerce, social media, or investor decks.',
+   detail:'A great mockup can make the difference between a client saying "yes" and "let me think about it." Our 3D mockup service presents your designs — logos, packaging, books, apparel, devices — in photorealistic scenarios that help clients truly visualize the finished product. We create mockups for print, digital, and physical products.',
+   imgs:['https://static.wixstatic.com/media/46ca36_99f613aca579421083a0b43fbd39aeff~mv2.jpg/v1/fill/w_700,h_500,al_c,q_80,enc_avif/Flat%20design%20copy.jpg','https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=700&q=80']},
+  {cat:'PUBLISHING',title:'Book Design',img:'https://static.wixstatic.com/media/46ca36_3f6c73d27c3a4d6db638f6a0660a758f~mv2.jpg/v1/fill/w_1200,h_700,al_c,q_80,enc_avif/DD%20Coffee%20table%20cover.jpg',
+   desc:'Visually captivating books with custom cover art, interior layouts, and typography that elevates your writing.',
+   detail:'A beautiful book is a joy to hold and a pleasure to read. Our book design service covers every element: cover concept and execution, interior layout, chapter heading design, typography selection, image placement, and final print-ready file production. We work with both fiction and non-fiction, in English and Arabic.',
+   imgs:['https://static.wixstatic.com/media/46ca36_3f6c73d27c3a4d6db638f6a0660a758f~mv2.jpg/v1/fill/w_700,h_500,al_c,q_80,enc_avif/DD%20Coffee%20table%20cover.jpg','https://images.unsplash.com/photo-1532012197267-da84d127e765?w=700&q=80']},
+  {cat:'VEHICLE GRAPHICS',title:'Custom Car Wrap Design',img:'https://static.wixstatic.com/media/46ca36_b1fdbbe821af4ea087a252483e134087~mv2.jpg/v1/crop/x_19,y_240,w_950,h_289/fill/w_1200,h_700,al_c,q_80,enc_avif/Shawgi%20Vehicle%20Ad%20Wrap.jpg',
+   desc:'Bold, precision-crafted wraps that amplify your brand on every drive — turning your vehicle into a moving billboard.',
+   detail:'Our car wrap design service takes your brand identity and translates it into a high-impact vehicle graphic that turns heads everywhere you drive. We create designs that balance visual impact with brand clarity, ensuring your message is readable at speed. We deliver print-ready files compatible with all major wrap printers and installers in Toronto.',
+   imgs:['https://static.wixstatic.com/media/46ca36_b1fdbbe821af4ea087a252483e134087~mv2.jpg/v1/crop/x_19,y_240,w_950,h_289/fill/w_700,h_450,al_c,q_80,enc_avif/Shawgi%20Vehicle%20Ad%20Wrap.jpg','https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=700&q=80']},
+];
+
+function openProject(idx){
+  const p=projects[idx];if(!p)return;
+  document.getElementById('prd-content').innerHTML=`
+    <div class="prd-hero">
+      <img src="${p.img}" alt="${p.title}" onerror="this.style.background='#eee'"/>
+      <div class="prd-hero-ov"></div>
+      <div class="prd-hero-info">
+        <button onclick="go('projects')" style="display:inline-flex;align-items:center;gap:.4rem;color:rgba(255,255,255,.55);font-size:.75rem;font-weight:600;background:none;border:none;cursor:pointer;font-family:inherit;margin-bottom:1rem;padding:0">← Back to Projects</button>
+        <div class="pc-cat" style="color:rgba(255,255,255,.5)">${p.cat}</div>
+        <h1>${p.title}</h1>
+        <p style="color:rgba(255,255,255,.65);font-size:.92rem;max-width:560px;line-height:1.65">${p.desc}</p>
+      </div>
+    </div>
+    <div class="prd-body">
+      <div class="chip">Project Detail</div>
+      <h2 class="sec-h">About This Project</h2>
+      <p style="color:var(--muted);line-height:1.85;font-size:.92rem;margin-bottom:2rem">${p.detail}</p>
+      <div class="prd-imgs">
+        ${p.imgs.map(img=>`<img src="${img}" alt="${p.title}" onclick="window.open('${img}','_blank')" style="cursor:zoom-in" onerror="this.style.display='none'"/>`).join('')}
+      </div>
+      <div style="text-align:center;padding:2.5rem;background:var(--bg2);border-radius:14px;border:1px solid var(--border);margin-top:2rem">
+        <h3 style="font-family:var(--serif);font-size:1.8rem;margin-bottom:.6rem">Like What You See?</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:1.4rem">Let's create something just as remarkable for your brand.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn-primary" onclick="go('book')">Book a Project →</button>
+          <button onclick="go('contact')" style="padding:.82rem 1.9rem;border-radius:8px;border:1.5px solid var(--border);background:transparent;font-weight:700;font-size:.85rem;cursor:pointer;font-family:inherit">Contact Us</button>
+        </div>
+      </div>
+    </div>
+  `;
+  go('project-detail');
+}
+
+/* ── SERVICES DATA ── */
+const svcs=[
+  {num:'01',title:'Podcast Production',sub:'From your first word to the world\'s ears',color:'#D52B1E',hImg:'https://static.wixstatic.com/media/11062b_eaa70e0771cd4eac8854204c43a023dd~mv2.jpg/v1/fill/w_900,h_600,al_c,q_80,enc_avif/Vlog.jpg',bImg:'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=700&q=80',aImg:'https://static.wixstatic.com/media/11062b_eaa70e0771cd4eac8854204c43a023dd~mv2.jpg/v1/fill/w_700,h_500,al_c,q_80,enc_avif/Vlog.jpg',bLbl:'Before: Raw Recording',aLbl:'After: Professional Podcast',desc:'Bring your voice to the world with complete podcast production. From preparation and recording to editing and publishing, our expert team ensures your podcast stands out.',feats:[{i:'🎙️',t:'Professional Recording',d:'State-of-the-art studios for crystal-clear audio'},{i:'✂️',t:'Expert Editing',d:'Noise removal, leveling & music integration'},{i:'📡',t:'Multi-Platform Publishing',d:'Spotify, Apple, Google & more'},{i:'🎚️',t:'Sound Engineering',d:'Professional mixing & mastering'},{i:'📝',t:'Script Preparation',d:'Story structure & talking point coaching'},{i:'📊',t:'Analytics Setup',d:'Track your audience growth'}]},
+  {num:'02',title:'News Website & Digital Media',sub:'Connecting the Sudanese & Arab communities in Canada',color:'#1A7A6E',hImg:'https://static.wixstatic.com/media/nsplsh_4ce9ba90b904431f84f9ee4e8eaf9fa1~mv2.jpg/v1/fill/w_900,h_600,al_c,q_80,enc_avif/Image%20by%20John.jpg',bImg:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=700&q=80',aImg:'https://static.wixstatic.com/media/nsplsh_4ce9ba90b904431f84f9ee4e8eaf9fa1~mv2.jpg/v1/fill/w_700,h_500,al_c,q_80,enc_avif/Image%20by%20John.jpg',bLbl:'Before: Scattered Info',aLbl:'After: Professional News Platform',desc:'Daily news and events that matter most. Comprehensive coverage of local, political, social, and economic issues impacting the Sudanese and Arab communities in Canada.',feats:[{i:'📰',t:'Daily Coverage',d:'Local, national & international reporting'},{i:'🌍',t:'Arabic Language',d:'Fully bilingual Arabic & English'},{i:'🎤',t:'Community Interviews',d:'Voices from within the community'},{i:'📱',t:'Mobile-First',d:'Optimized for all devices'},{i:'🔔',t:'Breaking Alerts',d:'Push notifications for major stories'},{i:'📺',t:'Multimedia',d:'Rich media storytelling'}]},
+  {num:'03',title:'Photography & Branding',sub:'Visual identity that speaks louder than words',color:'#BF8A30',hImg:'https://static.wixstatic.com/media/nsplsh_71575976514d494a796645~mv2_d_4442_3332_s_4_2.jpg/v1/fill/w_900,h_600,al_c,q_80,enc_avif/Image%20by%20Jamie%20Street.jpg',bImg:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80',aImg:'https://static.wixstatic.com/media/nsplsh_71575976514d494a796645~mv2_d_4442_3332_s_4_2.jpg/v1/fill/w_700,h_500,al_c,q_80,enc_avif/Image%20by%20Jamie%20Street.jpg',bLbl:'Before: No Clear Identity',aLbl:'After: Strong Brand Identity',desc:'Create a brand identity that truly represents you. Logo design, marketing materials, rebranding, and complete visual identity development for businesses and individuals.',feats:[{i:'🎨',t:'Logo Design',d:'Custom logos that capture your essence'},{i:'📸',t:'Photography',d:'Professional product & brand photography'},{i:'🖌️',t:'Visual Identity',d:'Colors, fonts, brand guidelines'},{i:'📄',t:'Marketing Materials',d:'Business cards, brochures, banners'},{i:'🔄',t:'Rebranding',d:'Refresh your existing brand'},{i:'💻',t:'Digital Assets',d:'Social media templates & web graphics'}]},
+  {num:'04',title:'Digital Media & Social Media',sub:'Your brand, amplified across every platform',color:'#2563EB',hImg:'https://static.wixstatic.com/media/nsplsh_46507431304c584b306367~mv2_d_5184_3456_s_4_2.jpg/v1/fill/w_900,h_600,al_c,q_80,enc_avif/Image%20by%20ROBIN%20WORRALL.jpg',bImg:'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=700&q=80',aImg:'https://static.wixstatic.com/media/nsplsh_46507431304c584b306367~mv2_d_5184_3456_s_4_2.jpg/v1/fill/w_700,h_500,al_c,q_80,enc_avif/Image%20by%20ROBIN%20WORRALL.jpg',bLbl:'Before: Low Engagement',aLbl:'After: Growing Online Presence',desc:'Social media management and advertising campaigns on Facebook, Instagram, and LinkedIn. Comprehensive digital marketing solutions to help your business thrive online.',feats:[{i:'📘',t:'Facebook Campaigns',d:'Targeted ads & page management'},{i:'📸',t:'Instagram Marketing',d:'Stories, reels & growth strategy'},{i:'💼',t:'LinkedIn Outreach',d:'Professional B2B marketing'},{i:'📊',t:'Analytics Reports',d:'Monthly performance insights'},{i:'✍️',t:'Content Creation',d:'Copy, graphics & video content'},{i:'🎯',t:'Ad Targeting',d:'Precision audience targeting'}]},
+  {num:'05',title:'Magazine Design',sub:'Publications that captivate and inspire',color:'#7C3AED',hImg:'https://static.wixstatic.com/media/46ca36_48f9ec8f362b4587bda74ae30b65f965~mv2.jpg/v1/crop/x_0,y_132,w_2850,h_3310/fill/w_900,h_600,al_c,q_80,enc_avif,quality_auto/Travlyn%20%20cover_design.jpg',bImg:'https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=700&q=80',aImg:'https://static.wixstatic.com/media/46ca36_48f9ec8f362b4587bda74ae30b65f965~mv2.jpg/v1/crop/x_0,y_132,w_2850,h_3310/fill/w_700,h_500,al_c,q_80,enc_avif,quality_auto/Travlyn%20%20cover_design.jpg',bLbl:'Before: Plain Manuscript',aLbl:'After: Stunning Magazine',desc:'Stunning magazines with custom layouts, bold typography, and cohesive branding. From cover concept to final print-ready files — or interactive digital editions.',feats:[{i:'📖',t:'Cover Design',d:'Eye-catching covers that sell'},{i:'📐',t:'Layout & Typography',d:'Elegant grid systems & font pairings'},{i:'🖨️',t:'Print-Ready Files',d:'CMYK, bleed & press-ready output'},{i:'📱',t:'Digital Editions',d:'Interactive flipbook formats'},{i:'📷',t:'Photo Direction',d:'Art direction for shoots'},{i:'✅',t:'Proofreading',d:'Full editorial quality check'}]},
+  {num:'06',title:'Custom Car Wrap Design',sub:'Turn every drive into a moving billboard',color:'#059669',hImg:'https://static.wixstatic.com/media/46ca36_b1fdbbe821af4ea087a252483e134087~mv2.jpg/v1/crop/x_19,y_240,w_950,h_289/fill/w_900,h_600,al_c,q_80,enc_avif,quality_auto/Shawgi%20Vehicle%20Ad%20Wrap.jpg',bImg:'https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=700&q=80',aImg:'https://static.wixstatic.com/media/46ca36_b1fdbbe821af4ea087a252483e134087~mv2.jpg/v1/crop/x_19,y_240,w_950,h_289/fill/w_700,h_500,al_c,q_80,enc_avif,quality_auto/Shawgi%20Vehicle%20Ad%20Wrap.jpg',bLbl:'Before: Plain Vehicle',aLbl:'After: Branded Wrap Design',desc:'Bold, precision-crafted wraps that amplify your brand on every drive. From concept sketches to installation-ready files — we design high-impact graphics that demand attention.',feats:[{i:'🚗',t:'Full Vehicle Wraps',d:'Cars, vans, trucks & fleets'},{i:'🎨',t:'Custom Artwork',d:'Unique designs tailored to your brand'},{i:'📐',t:'Template Mapping',d:'Precise vehicle-specific templates'},{i:'🖨️',t:'Print-Ready Files',d:'High-res files for any printer'},{i:'☁️',t:'Weather Resistant',d:'Designed for Canadian conditions'},{i:'✏️',t:'Concept Sketches',d:'2-3 design concepts before final'}]}
+];
+
+function openSvc(idx){
+  const s=svcs[idx];if(!s)return;
+  document.getElementById('sdh-l').innerHTML=`
+    <button onclick="go('home')" style="display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.78rem;font-weight:600;background:none;border:none;cursor:pointer;font-family:inherit;margin-bottom:1.8rem;padding:0">← Back</button>
+    <div style="display:inline-block;background:rgba(0,0,0,.06);color:${s.color};padding:.28rem .85rem;border-radius:20px;font-size:.63rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:.7rem">Service ${s.num}</div>
+    <h1 style="font-family:var(--serif);font-size:clamp(2rem,3.8vw,3.4rem);line-height:1.08;font-weight:700;color:var(--dark);margin-bottom:.7rem">${s.title}</h1>
+    <p style="font-size:.97rem;color:${s.color};font-weight:600;margin-bottom:1.3rem;font-style:italic">${s.sub}</p>
+    <p style="color:var(--muted);line-height:1.82;font-size:.9rem;margin-bottom:1.8rem">${s.desc}</p>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+      <button class="btn-primary" onclick="go('book')" style="background:${s.color}">Book This Service</button>
+      <button onclick="go('contact')" style="padding:.82rem 1.9rem;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--text);font-weight:700;font-size:.85rem;cursor:pointer;font-family:inherit;transition:border-color .25s">Contact Us</button>
+    </div>
+  `;
+  document.getElementById('sdh-img').src=s.hImg;
+  document.getElementById('sdh-body').innerHTML=`
+    <div style="margin-bottom:3rem">
+      <div class="chip" style="background:rgba(0,0,0,.05);color:${s.color}">Before & After</div>
+      <h2 class="sec-h">See the Transformation</h2>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:1.8rem">Click any image to view full size.</p>
+      <div class="ba-grid">
+        <div class="ba-card" onclick="window.open('${s.bImg}','_blank')"><img src="${s.bImg}" alt="Before" onerror="this.parentElement.style.background='#eee'"/><div class="ba-lbl">${s.bLbl}</div></div>
+        <div class="ba-card" onclick="window.open('${s.aImg}','_blank')"><img src="${s.aImg}" alt="After" onerror="this.parentElement.style.background='#eee'"/><div class="ba-lbl after">${s.aLbl}</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="chip" style="background:rgba(0,0,0,.05);color:${s.color}">What's Included</div>
+      <h2 class="sec-h">Service Features</h2>
+      <div class="feat-grid" style="margin-top:1.5rem">${s.feats.map(f=>`<div class="fc"><span class="fc-icon">${f.i}</span><h4>${f.t}</h4><p>${f.d}</p></div>`).join('')}</div>
+      <div style="text-align:center;margin-top:3rem;padding:2.5rem;background:var(--bg2);border-radius:14px;border:1px solid var(--border)">
+        <h3 style="font-family:var(--serif);font-size:2rem;margin-bottom:.7rem">Ready to Get Started?</h3>
+        <p style="color:var(--muted);max-width:420px;margin:0 auto 1.8rem;line-height:1.75;font-size:.9rem">Book a consultation today and let's bring your vision to life.</p>
+        <button class="btn-primary" onclick="go('book')" style="background:${s.color}">Book ${s.title} →</button>
+      </div>
+    </div>
+  `;
+  go('svc-detail');
+}
+</script>
+</body>
+</html>
